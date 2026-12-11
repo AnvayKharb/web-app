@@ -7,6 +7,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { LoansService } from '../loans.service';
@@ -62,6 +63,7 @@ describe('CreateLoansAccountComponent — Working Capital override gating', () =
     await TestBed.configureTestingModule({
       imports: [CreateLoansAccountComponent],
       providers: [
+        provideHttpClient(),
         { provide: ActivatedRoute, useValue: { data: of({}), snapshot: { params: {}, queryParamMap: new Map() } } },
         { provide: Router, useValue: { navigate: jest.fn() } },
         {
@@ -139,6 +141,14 @@ describe('CreateLoansAccountComponent — Working Capital override gating', () =
       breachGraceDays: 5,
       breachStartType: 'DISBURSEMENT'
     });
+  });
+
+  it('keeps every native submission entry point unavailable for policy-backed quotations', () => {
+    component.credit.mode.set('credit');
+    component.submit();
+    component.submitLoanProduct();
+    component.submitWorkingCapitalProduct();
+    expect(createLoansAccount).not.toHaveBeenCalled();
   });
 
   it('forwards nulls from cleared terms (getter already normalised empties to null)', () => {

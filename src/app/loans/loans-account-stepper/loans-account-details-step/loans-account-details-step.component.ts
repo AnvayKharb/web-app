@@ -27,7 +27,7 @@ import { TranslateService } from '@ngx-translate/core';
 /** Custom Services */
 import { LoansService } from '../../loans.service';
 import { Commons } from 'app/core/utils/commons';
-import { ReplaySubject } from 'rxjs';
+import { ReplaySubject, Subscription } from 'rxjs';
 import { MatTooltip } from '@angular/material/tooltip';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { AsyncPipe } from '@angular/common';
@@ -93,6 +93,8 @@ export class LoansAccountDetailsStepComponent extends LoanProductBaseComponent i
   @Input() loansAccountTemplate: any;
   /** Loan Product Basic Details lists */
   @Input() loanProductsBasicDetails: LoanProductBasicDetails[];
+  /** Creation can reuse the product selector while a credit quotation owns the other fields. */
+  @Input() productSelectionOnly = false;
 
   /** Minimum date allowed. */
   minDate = new Date(2000, 0, 1);
@@ -132,6 +134,8 @@ export class LoansAccountDetailsStepComponent extends LoanProductBaseComponent i
   /** Loans Account Template with product data  */
   @Output() loansAccountProductTemplate = new EventEmitter();
   @Output() loansProductType = new EventEmitter();
+  @Output() originationProduct = new EventEmitter<LoanProductBasicDetails>();
+  private templateRequest?: Subscription;
   /**
    * Sets loans account details form.
    * @param {FormBuilder} formBuilder Form Builder.
@@ -368,11 +372,14 @@ export class LoansAccountDetailsStepComponent extends LoanProductBaseComponent i
 
   getProductTemplate(emitEvent: boolean): void {
     if (this.productSelected) {
+      this.templateRequest?.unsubscribe();
+      this.loanProductSelected = false;
       this.loanProductService.initialize(this.productSelected.productType);
       if (emitEvent) {
         this.loansProductType.emit(this.productSelected.productType);
         this.addFormControlsBasedOnProductType();
       }
+      this.originationProduct.emit(this.productSelected);
       if (this.loanProductService.isLoanProduct) {
         const entityId = this.loansAccountTemplate.clientId
           ? this.loansAccountTemplate.clientId
@@ -381,8 +388,9 @@ export class LoansAccountDetailsStepComponent extends LoanProductBaseComponent i
             : null;
 
         const isGroup: boolean = this.loansAccountTemplate.clientId ? false : true;
-        this.loansService
+        this.templateRequest = this.loansService
           .getLoansAccountTemplateResource(entityId, isGroup, this.productSelected.id)
+          .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe((response: any) => {
             this.loansAccountProductTemplate.emit(response);
             this.loanOfficerOptions = response.loanOfficerOptions;
@@ -401,8 +409,9 @@ export class LoansAccountDetailsStepComponent extends LoanProductBaseComponent i
         const entityId = this.loansAccountTemplate.client
           ? this.loansAccountTemplate.client.id
           : this.route.parent.snapshot.params['clientId'];
-        this.loansService
+        this.templateRequest = this.loansService
           .getWorkingCapitalLoansAccountTemplate(entityId, this.productSelected.id)
+          .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe((response: any) => {
             this.loansAccountProductTemplate.emit(response);
             this.fundOptions = response.fundOptions;
