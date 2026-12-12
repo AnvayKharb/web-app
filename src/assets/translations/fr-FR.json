@@ -1986,7 +1986,9 @@
       "Details": "Détails",
       "Copy diagnostics": "Copier le diagnostic",
       "Report issue": "Signaler un problème",
-      "Create Fee Refund": "Créer un remboursement de frais"
+      "Create Fee Refund": "Créer un remboursement de frais",
+      "Stay on this page": "Rester sur cette page",
+      "Leave and discard changes": "Quitter et abandonner les modifications"
     },
     "catalogs": {
       "% Amount": "Montant",
@@ -3027,7 +3029,8 @@
       "Location": "Emplacement",
       "Connection": "Connexion",
       "Versions": "Versions",
-      "Session": "Session"
+      "Session": "Session",
+      "Unsaved Changes": "Modifications non enregistrées"
     },
     "inputs": {
       "Search by name or GL code": "Rechercher par nom ou code du grand livre",
@@ -3840,6 +3843,7 @@
       "Is Cash Payment": "Le paiement en espèces est-il",
       "Is Dependent": "Est dépendant",
       "Is Dependent?": "Est dépendant",
+      "Differential rate needs a base lending rate": "Un taux différentiel nécessite un taux de base des prêts actif, et un taux de base des prêts ne peut pas être différentiel",
       "Is Differential": "Est différentiel",
       "Is Equal Amortization": "L'amortissement est-il égal",
       "Is Floating Rate": "Le taux est flottant",
@@ -5418,7 +5422,8 @@
       "Activate tenant": "Activer le locataire {{identifier}}",
       "Deactivate tenant": "Désactiver le locataire {{identifier}} — toutes les requêtes le concernant seront refusées jusqu’à sa réactivation",
       "Suspend tenant": "Suspendre le locataire {{identifier}} — toutes les requêtes le concernant seront refusées jusqu’à sa réactivation",
-      "Remove tenant": "Supprimer l’entrée de registre de {{identifier}} — sa base de données reste intacte et aucune donnée du locataire n’est supprimée"
+      "Remove tenant": "Supprimer l’entrée de registre de {{identifier}} — sa base de données reste intacte et aucune donnée du locataire n’est supprimée",
+      "You have unsaved changes on this page": "Vous avez des modifications non enregistrées sur cette page. Si vous la quittez maintenant, les informations saisies seront perdues."
     },
     "text": {
       "Manage offices description": "Bureaux et agences de votre organisation et leur hiérarchie.",
@@ -8080,7 +8085,7 @@
       "search": "Description ou référence",
       "settlementsDeposits": "Règlements et dépôts",
       "status": "Statut",
-      "teller": "Caissier",
+      "teller": "Guichet",
       "toDate": "À ce jour",
       "total": "Total",
       "transactionType": "Type de transaction"
@@ -8146,7 +8151,7 @@
     },
     "errors": {
       "businessDateRequired": "La date d'affaires est requise.",
-      "tellerRequired": "Le caissier est requis.",
+      "tellerRequired": "Le guichet est requis.",
       "cashierRequired": "La caissière est requise.",
       "currencyRequired": "La devise est requise.",
       "cashiers": "Les caissiers n'ont pas pu être chargés",

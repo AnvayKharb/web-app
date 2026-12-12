@@ -43,6 +43,7 @@ import { Dates } from 'app/core/utils/dates';
 import { PendingApprovalService } from 'app/core/maker-checker/pending-approval.service';
 import { CreditOriginationState } from '../credit-origination/credit-origination.state';
 import { CreditOriginationStepComponent } from '../credit-origination/credit-origination-step.component';
+import { HasUnsavedChanges, warnBeforeUnload } from 'app/shared/unsaved-changes/unsaved-changes.guard';
 
 /**
  * Create loans account
@@ -69,7 +70,7 @@ import { CreditOriginationStepComponent } from '../credit-origination/credit-ori
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class CreateLoansAccountComponent extends LoanProductBaseComponent implements AfterViewInit {
+export class CreateLoansAccountComponent extends LoanProductBaseComponent implements AfterViewInit, HasUnsavedChanges {
   private pendingApproval = inject(PendingApprovalService);
   private readonly destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
@@ -125,6 +126,7 @@ export class CreateLoansAccountComponent extends LoanProductBaseComponent implem
    */
   constructor() {
     super();
+    warnBeforeUnload(this);
     this.loanProductsBasicDetails = [];
     effect(() => {
       const mode = this.credit.mode();
@@ -279,6 +281,24 @@ export class CreateLoansAccountComponent extends LoanProductBaseComponent implem
     }
     console.warn('Unexpected product type in loansAccount getter');
     return {};
+  }
+
+  /**
+   * True when the user has entered anything in the application that has not been submitted.
+   * Values the page fills in itself (product defaults, the business date) do not count.
+   */
+  hasUnsavedChanges(): boolean {
+    if (this.isSubmitting) {
+      // The application is on its way to the server, or already created.
+      return false;
+    }
+    return !!(
+      this.loansAccountDetailsForm?.dirty ||
+      this.loansAccountTermsForm?.dirty ||
+      this.loansAccountTermsStep?.pristine === false ||
+      this.loansAccountChargesStep?.pristine === false ||
+      this.loanDatatables?.some((datatable) => datatable.datatableForm?.dirty)
+    );
   }
 
   submit(): void {
