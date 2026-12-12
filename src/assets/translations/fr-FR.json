@@ -404,7 +404,8 @@
       "sourceCashier": "Sélectionnez un caissier principal éligible disposant de fonds comme source.",
       "cashier": "Aucune affectation de caissier éligible pour cette agence et cette date comptable.",
       "businessDate": "La date comptable a changé. Rechargez la page pour obtenir le contexte actuel.",
-      "accounting": "Des correspondances comptables requises sont absentes. Demandez à un administrateur autorisé de vérifier les comptes du coffre, de la caisse et de contrepartie des soldes d’ouverture."
+      "accounting": "Des correspondances comptables requises sont absentes. Demandez à un administrateur autorisé de vérifier les comptes du coffre, de la caisse et de contrepartie des soldes d’ouverture.",
+      "accountingMapping": "Aucun compte du grand livre n’est associé à l’activité financière {{mapping}} ; cette transaction ne peut donc pas être comptabilisée. Rien n’a été comptabilisé."
     },
     "labels": {
       "businessDate": "Date d’activité",
@@ -456,7 +457,10 @@
       "opening": "Utilisez ce parcours pour l’ouverture initiale du coffre et de la caisse. Un apport à une caisse ouverte nécessite un transfert autorisé ; l’ouverture ne peut être répétée pour la même date comptable et devise.",
       "denominations": "Aucune coupure active n’est configurée pour {{currency}}. Demandez à un administrateur autorisé de configurer le catalogue. L’aperçu reste indisponible ; les valeurs arbitraires ne sont pas admises.",
       "configureDenominations": "{{currency}} n’a aucune coupure active. Enregistrez-les ou activez-les dans le Catalogue des coupures ; cet écran les charge à votre retour ou lorsque vous sélectionnez Réessayer.",
-      "pending": "Le résultat de la transaction est incertain. Réessayez la même transaction pour récupérer son résultat avant de commencer une autre opération."
+      "pending": "Le résultat de la transaction est incertain. Réessayez la même transaction pour récupérer son résultat avant de commencer une autre opération.",
+      "configureAccounting": "Associez un compte du grand livre à {{mapping}} dans Cartographies des activités financières, puis affichez de nouveau l’aperçu de la transaction.",
+      "requestAccounting": "Demandez à un administrateur comptable autorisé d’associer un compte du grand livre à {{mapping}}, puis affichez de nouveau l’aperçu de la transaction.",
+      "recorded": "La transaction a été comptabilisée, mais son reçu n’a pas pu être chargé. Réessayer charge uniquement le reçu ; la transaction n’est pas comptabilisée de nouveau."
     },
     "recovery": {
       "discard": "Abandonner et recommencer",

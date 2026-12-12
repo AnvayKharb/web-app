@@ -404,7 +404,8 @@
       "sourceCashier": "Wählen Sie einen berechtigten Hauptkassierer mit ausreichendem Bestand als Quelle.",
       "cashier": "Für diese Geschäftsstelle und diesen Geschäftstag ist keine zulässige Kassiererzuweisung verfügbar.",
       "businessDate": "Der Geschäftstag hat sich geändert. Laden Sie die Seite neu, um den aktuellen Kontext abzurufen.",
-      "accounting": "Erforderliche Kontenzuordnungen fehlen. Lassen Sie die Zuordnungen für Tresor, Kasse und Eröffnungsgegenkonto von einem berechtigten Administrator prüfen."
+      "accounting": "Erforderliche Kontenzuordnungen fehlen. Lassen Sie die Zuordnungen für Tresor, Kasse und Eröffnungsgegenkonto von einem berechtigten Administrator prüfen.",
+      "accountingMapping": "Der Finanzaktivität {{mapping}} ist kein Sachkonto zugeordnet, daher kann diese Transaktion nicht gebucht werden. Es wurde nichts gebucht."
     },
     "labels": {
       "businessDate": "Geschäftsdatum",
@@ -456,7 +457,10 @@
       "opening": "Verwenden Sie diesen Ablauf zur erstmaligen Tresor- und Kasseneröffnung. Zusätzliche Mittel für eine offene Kasse erfordern einen unterstützten Bargeldtransfer; die Eröffnung kann für denselben Geschäftstag und dieselbe Währung nicht wiederholt werden.",
       "denominations": "Für {{currency}} sind keine aktiven Stückelungen eingerichtet. Bitten Sie einen berechtigten Administrator, den Katalog einzurichten. Die Vorschau bleibt gesperrt; beliebige Bargeldwerte sind nicht zulässig.",
       "configureDenominations": "{{currency}} hat keine aktiven Stückelungen. Registrieren oder aktivieren Sie sie im Stückelungskatalog; diese Ansicht lädt sie, wenn Sie zurückkehren oder Erneut versuchen wählen.",
-      "pending": "Das Transaktionsergebnis ist unklar. Wiederholen Sie dieselbe Transaktion, um das Ergebnis abzurufen, bevor Sie einen weiteren Vorgang starten."
+      "pending": "Das Transaktionsergebnis ist unklar. Wiederholen Sie dieselbe Transaktion, um das Ergebnis abzurufen, bevor Sie einen weiteren Vorgang starten.",
+      "configureAccounting": "Ordnen Sie {{mapping}} unter „Zuordnungen finanzieller Aktivitäten“ ein Sachkonto zu und zeigen Sie die Vorschau der Transaktion erneut an.",
+      "requestAccounting": "Bitten Sie einen berechtigten Buchhaltungsadministrator, {{mapping}} ein Sachkonto zuzuordnen, und zeigen Sie die Vorschau der Transaktion erneut an.",
+      "recorded": "Die Transaktion wurde gebucht, aber ihr Beleg konnte nicht geladen werden. „Erneut versuchen“ lädt nur den Beleg; die Transaktion wird nicht erneut gebucht."
     },
     "recovery": {
       "discard": "Verwerfen und neu beginnen",

@@ -404,7 +404,8 @@
       "sourceCashier": "Selecione um caixa principal elegível com fundos como origem.",
       "cashier": "Não existe uma atribuição de caixa elegível para esta agência e data operacional.",
       "businessDate": "A data operacional mudou. Recarregue a página para obter o contexto atual.",
-      "accounting": "Faltam mapeamentos contabilísticos obrigatórios. Peça a um administrador autorizado que reveja as contas do cofre, da caixa e de contrapartida dos saldos iniciais."
+      "accounting": "Faltam mapeamentos contabilísticos obrigatórios. Peça a um administrador autorizado que reveja as contas do cofre, da caixa e de contrapartida dos saldos iniciais.",
+      "accountingMapping": "Nenhuma conta do razão está associada à atividade financeira {{mapping}}, pelo que esta transação não pode ser lançada. Nada foi lançado."
     },
     "labels": {
       "businessDate": "Data de negócio",
@@ -456,7 +457,10 @@
       "opening": "Use este fluxo para a abertura inicial do cofre e da caixa. Fundos adicionais para uma caixa aberta exigem uma transferência permitida; a abertura não pode ser repetida na mesma data operacional e moeda.",
       "denominations": "{{currency}} não tem denominações ativas. Peça a um administrador autorizado que configure o catálogo. A pré-visualização permanece indisponível; não podem ser introduzidos valores arbitrários.",
       "configureDenominations": "{{currency}} não tem denominações ativas. Registe-as ou ative-as no Catálogo de denominações; este ecrã carrega-as quando regressar ou selecionar Tentar novamente.",
-      "pending": "O resultado da transação é incerto. Repita a mesma transação para recuperar o resultado antes de iniciar outra operação."
+      "pending": "O resultado da transação é incerto. Repita a mesma transação para recuperar o resultado antes de iniciar outra operação.",
+      "configureAccounting": "Associe uma conta do razão a {{mapping}} em Mapeamentos de atividades financeiras e pré-visualize novamente a transação.",
+      "requestAccounting": "Peça a um administrador contabilístico autorizado que associe uma conta do razão a {{mapping}} e pré-visualize novamente a transação.",
+      "recorded": "A transação foi lançada, mas não foi possível carregar o respetivo recibo. Tentar novamente carrega apenas o recibo; a transação não é lançada outra vez."
     },
     "recovery": {
       "discard": "Descartar e recomeçar",

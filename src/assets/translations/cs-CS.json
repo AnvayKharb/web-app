@@ -404,7 +404,8 @@
       "sourceCashier": "Vyberte jako zdroj způsobilého hlavního pokladníka s prostředky.",
       "cashier": "Pro tuto pobočku a obchodní den není dostupné způsobilé přiřazení pokladníka.",
       "businessDate": "Obchodní den se změnil. Znovu načtěte stránku pro aktuální kontext.",
-      "accounting": "Chybí povinné účetní mapování. Požádejte oprávněného správce o kontrolu účtů trezoru, pokladny a protiúčtu počátečních zůstatků."
+      "accounting": "Chybí povinné účetní mapování. Požádejte oprávněného správce o kontrolu účtů trezoru, pokladny a protiúčtu počátečních zůstatků.",
+      "accountingMapping": "K finanční aktivitě {{mapping}} není přiřazen žádný účet hlavní knihy, proto tuto transakci nelze zaúčtovat. Nic nebylo zaúčtováno."
     },
     "labels": {
       "businessDate": "Obchodní datum",
@@ -456,7 +457,10 @@
       "opening": "Tento postup slouží k počátečnímu otevření trezoru a pokladny. Doplnění otevřené pokladny vyžaduje podporovaný převod hotovosti; otevření nelze opakovat pro stejný obchodní den a měnu.",
       "denominations": "Pro {{currency}} nejsou nastaveny aktivní nominální hodnoty. Požádejte oprávněného správce o nastavení katalogu. Náhled zůstává nedostupný; libovolné hodnoty hotovosti nelze zadat.",
       "configureDenominations": "{{currency}} nemá žádné aktivní nominální hodnoty. Zaregistrujte je nebo aktivujte v Katalogu nominálních hodnot; tato obrazovka je načte po návratu nebo po výběru Opakovat.",
-      "pending": "Výsledek transakce je nejistý. Před zahájením další operace zopakujte stejnou transakci a zjistěte její výsledek."
+      "pending": "Výsledek transakce je nejistý. Před zahájením další operace zopakujte stejnou transakci a zjistěte její výsledek.",
+      "configureAccounting": "V Mapování finančních aktivit přiřaďte k {{mapping}} účet hlavní knihy a poté znovu zobrazte náhled transakce.",
+      "requestAccounting": "Požádejte oprávněného správce účetnictví o přiřazení účtu hlavní knihy k {{mapping}} a poté znovu zobrazte náhled transakce.",
+      "recorded": "Transakce byla zaúčtována, ale její stvrzenku se nepodařilo načíst. Opakovat načte pouze stvrzenku; transakce se znovu nezaúčtuje."
     },
     "recovery": {
       "discard": "Zahodit obnovu a začít znovu",

@@ -404,7 +404,8 @@
       "sourceCashier": "Mənbə kimi vəsaiti olan uyğun baş kassiri seçin.",
       "cashier": "Bu filial və iş günü üçün uyğun kassir təyinatı yoxdur.",
       "businessDate": "İş günü dəyişib. Cari məlumatları almaq üçün səhifəni yeniləyin.",
-      "accounting": "Tələb olunan mühasibat hesabı uyğunluqları yoxdur. Səlahiyyətli administratordan seyf, kassa və açılış qalığı qarşı hesab uyğunluqlarını yoxlamasını istəyin."
+      "accounting": "Tələb olunan mühasibat hesabı uyğunluqları yoxdur. Səlahiyyətli administratordan seyf, kassa və açılış qalığı qarşı hesab uyğunluqlarını yoxlamasını istəyin.",
+      "accountingMapping": "{{mapping}} maliyyə fəaliyyətinə heç bir baş kitab hesabı uyğunlaşdırılmayıb, buna görə bu əməliyyat qeydə alına bilməz. Heç nə qeydə alınmadı."
     },
     "labels": {
       "businessDate": "Əməliyyat tarixi",
@@ -456,7 +457,10 @@
       "opening": "Bu prosesdən seyfin və kassanın ilkin açılışı üçün istifadə edin. Açıq kassaya əlavə vəsait dəstəklənən nağd köçürmə tələb edir; eyni iş günü və valyuta üçün açılış təkrarlana bilməz.",
       "denominations": "{{currency}} üçün aktiv nominallar yoxdur. Səlahiyyətli administratordan kataloqu konfiqurasiya etməsini istəyin. Önizləmə əlçatan deyil; ixtiyari nağd dəyərlər daxil edilə bilməz.",
       "configureDenominations": "{{currency}} üçün aktiv nominal yoxdur. Onları Nominal kataloqunda qeydiyyata alın və ya aktivləşdirin; qayıtdığınızda və ya Yenidən cəhd et seçdiyinizdə bu ekran onları yükləyəcək.",
-      "pending": "Əməliyyatın nəticəsi qeyri-müəyyəndir. Başqa əməliyyata başlamazdan əvvəl nəticəni əldə etmək üçün eyni əməliyyatı təkrar sınayın."
+      "pending": "Əməliyyatın nəticəsi qeyri-müəyyəndir. Başqa əməliyyata başlamazdan əvvəl nəticəni əldə etmək üçün eyni əməliyyatı təkrar sınayın.",
+      "configureAccounting": "Maliyyə fəaliyyəti əlaqələndirmələri bölməsində {{mapping}} üçün baş kitab hesabı təyin edin, sonra əməliyyata yenidən önbaxış edin.",
+      "requestAccounting": "Səlahiyyətli mühasibat administratorundan {{mapping}} üçün baş kitab hesabı təyin etməsini istəyin, sonra əməliyyata yenidən önbaxış edin.",
+      "recorded": "Əməliyyat qeydə alındı, lakin onun qəbzini yükləmək mümkün olmadı. Yenidən cəhd yalnız qəbzi yükləyir; əməliyyat təkrar qeydə alınmır."
     },
     "recovery": {
       "discard": "Bərpanı ləğv edib yenidən başlayın",

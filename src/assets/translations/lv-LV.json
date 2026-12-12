@@ -404,7 +404,8 @@
       "sourceCashier": "Kā avotu izvēlieties piemērotu galveno kasieri ar līdzekļiem.",
       "cashier": "Šai filiālei un darba dienai nav pieejams piemērots kasiera norīkojums.",
       "businessDate": "Darba diena ir mainījusies. Pārlādējiet lapu, lai saņemtu pašreizējo kontekstu.",
-      "accounting": "Trūkst obligāto grāmatvedības piesaistījumu. Lūdziet pilnvarotam administratoram pārbaudīt seifa, kases un sākuma atlikuma korespondējošo kontu piesaistījumus."
+      "accounting": "Trūkst obligāto grāmatvedības piesaistījumu. Lūdziet pilnvarotam administratoram pārbaudīt seifa, kases un sākuma atlikuma korespondējošo kontu piesaistījumus.",
+      "accountingMapping": "Finanšu darbībai {{mapping}} nav piesaistīts neviens VG konts, tāpēc šo darījumu nevar iegrāmatot. Nekas netika iegrāmatots."
     },
     "labels": {
       "businessDate": "Darba datums",
@@ -456,7 +457,10 @@
       "opening": "Izmantojiet šo darbplūsmu sākotnējai seifa un kases atvēršanai. Papildu līdzekļiem atvērtā kasē nepieciešams atbalstīts skaidras naudas pārvedums; atvēršanu nevar atkārtot tajā pašā darba dienā un valūtā.",
       "denominations": "Valūtai {{currency}} nav aktīvu nominālu. Lūdziet pilnvarotam administratoram konfigurēt katalogu. Priekšskatījums nav pieejams; patvaļīgas skaidras naudas vērtības nevar ievadīt.",
       "configureDenominations": "Valūtai {{currency}} nav aktīvu nominālu. Reģistrējiet vai aktivizējiet tos Nominālu katalogā; šis ekrāns tos ielādēs, kad atgriezīsieties vai atlasīsiet Mēģināt vēlreiz.",
-      "pending": "Darījuma iznākums nav zināms. Pirms citas darbības sākšanas atkārtojiet to pašu darījumu, lai atgūtu rezultātu."
+      "pending": "Darījuma iznākums nav zināms. Pirms citas darbības sākšanas atkārtojiet to pašu darījumu, lai atgūtu rezultātu.",
+      "configureAccounting": "Sadaļā “Finanšu darbības kartējumi” piesaistiet {{mapping}} VG kontu un pēc tam vēlreiz priekšskatiet darījumu.",
+      "requestAccounting": "Lūdziet pilnvarotam grāmatvedības administratoram piesaistīt {{mapping}} VG kontu un pēc tam vēlreiz priekšskatiet darījumu.",
+      "recorded": "Darījums tika iegrāmatots, bet tā kvīti neizdevās ielādēt. Mēģinot vēlreiz, tiek ielādēta tikai kvīts; darījums netiek iegrāmatots atkārtoti."
     },
     "recovery": {
       "discard": "Atmest atkopšanu un sākt no jauna",

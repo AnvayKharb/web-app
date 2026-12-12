@@ -404,7 +404,8 @@
       "sourceCashier": "Select an eligible funded head cashier as the source.",
       "cashier": "No eligible cashier assignment is available for this office and business date.",
       "businessDate": "The business date has changed. Reload the page to retrieve the current allocation context.",
-      "accounting": "Required accounting mappings are missing. Ask an authorized administrator to review the vault, teller cash and opening balance contra mappings."
+      "accounting": "Required accounting mappings are missing. Ask an authorized administrator to review the vault, teller cash and opening balance contra mappings.",
+      "accountingMapping": "No GL account is mapped to the {{mapping}} financial activity, so this transaction cannot be posted. Nothing was posted."
     },
     "labels": {
       "businessDate": "Business Date",
@@ -456,7 +457,10 @@
       "opening": "Use this workflow for initial vault and drawer opening. Additional funding for an open drawer requires a supported cash transfer; opening cannot be repeated for the same business date and currency.",
       "denominations": "{{currency}} has no active denominations. Ask an authorized administrator to configure the denomination catalog. Preview remains unavailable; arbitrary cash values cannot be entered.",
       "configureDenominations": "{{currency}} has no active denominations. Register or activate them in the Denomination Catalog; this screen loads them when you return or select Retry.",
-      "pending": "The transaction outcome is unresolved. Retry the same transaction to recover its result before starting another operation."
+      "pending": "The transaction outcome is unresolved. Retry the same transaction to recover its result before starting another operation.",
+      "configureAccounting": "Map a GL account to {{mapping}} in Financial Activity Mappings, then preview the transaction again.",
+      "requestAccounting": "Ask an authorized accounting administrator to map a GL account to {{mapping}}, then preview the transaction again.",
+      "recorded": "The transaction was posted, but its receipt could not be loaded. Retry loads the receipt only; the transaction is not posted again."
     },
     "recovery": {
       "discard": "Discard and start over",

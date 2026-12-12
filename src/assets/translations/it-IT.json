@@ -404,7 +404,8 @@
       "sourceCashier": "Selezionare come origine un cassiere principale idoneo con fondi.",
       "cashier": "Nessuna assegnazione di cassiere idonea per questa filiale e data operativa.",
       "businessDate": "La data operativa è cambiata. Ricaricare la pagina per ottenere il contesto attuale.",
-      "accounting": "Mancano associazioni contabili necessarie. Chiedere a un amministratore autorizzato di verificare i conti di caveau, cassa e contropartita dei saldi iniziali."
+      "accounting": "Mancano associazioni contabili necessarie. Chiedere a un amministratore autorizzato di verificare i conti di caveau, cassa e contropartita dei saldi iniziali.",
+      "accountingMapping": "Nessun conto mastro è associato all’attività finanziaria {{mapping}}, quindi questa transazione non può essere registrata. Non è stato registrato nulla."
     },
     "labels": {
       "businessDate": "Data operativa",
@@ -456,7 +457,10 @@
       "opening": "Usare questo flusso per l’apertura iniziale di caveau e cassa. Ulteriori fondi per una cassa aperta richiedono un trasferimento consentito; l’apertura non può essere ripetuta per la stessa data operativa e valuta.",
       "denominations": "{{currency}} non ha tagli attivi. Chiedere a un amministratore autorizzato di configurare il catalogo. L’anteprima resta disabilitata; non è possibile inserire valori arbitrari.",
       "configureDenominations": "{{currency}} non ha tagli attivi. Registrali o attivali nel Catalogo dei tagli; questa schermata li carica quando torni o selezioni Riprova.",
-      "pending": "L’esito della transazione è incerto. Riprovare la stessa transazione per recuperarne l’esito prima di avviare un’altra operazione."
+      "pending": "L’esito della transazione è incerto. Riprovare la stessa transazione per recuperarne l’esito prima di avviare un’altra operazione.",
+      "configureAccounting": "Associare un conto mastro a {{mapping}} in Mappature delle attività finanziarie, quindi visualizzare di nuovo l’anteprima della transazione.",
+      "requestAccounting": "Chiedere a un amministratore contabile autorizzato di associare un conto mastro a {{mapping}}, quindi visualizzare di nuovo l’anteprima della transazione.",
+      "recorded": "La transazione è stata registrata, ma non è stato possibile caricarne la ricevuta. Riprova carica solo la ricevuta; la transazione non viene registrata di nuovo."
     },
     "recovery": {
       "discard": "Elimina il recupero e ricomincia",

@@ -404,7 +404,8 @@
       "sourceCashier": "Seleccione un cajero principal con fondos y elegible como origen.",
       "cashier": "No hay una asignación de cajero elegible para esta oficina y fecha operativa.",
       "businessDate": "La fecha operativa ha cambiado. Recargue la página para obtener el contexto actual de asignación.",
-      "accounting": "Faltan asignaciones contables requeridas. Solicite a un administrador autorizado que revise las cuentas de bóveda, efectivo del cajero y contrapartida de saldos iniciales."
+      "accounting": "Faltan asignaciones contables requeridas. Solicite a un administrador autorizado que revise las cuentas de bóveda, efectivo del cajero y contrapartida de saldos iniciales.",
+      "accountingMapping": "No hay una cuenta mayor asignada a la actividad financiera {{mapping}}, por lo que esta transacción no se puede registrar. No se registró nada."
     },
     "labels": {
       "businessDate": "Fecha de negocio",
@@ -456,7 +457,10 @@
       "opening": "Use este flujo para la apertura inicial de bóveda y caja. Los fondos adicionales para una caja abierta requieren una transferencia admitida; no se puede repetir la apertura para la misma fecha operativa y moneda.",
       "denominations": "{{currency}} no tiene denominaciones activas. Solicite a un administrador autorizado que configure el catálogo. La vista previa seguirá deshabilitada; no se pueden introducir valores de efectivo arbitrarios.",
       "configureDenominations": "{{currency}} no tiene denominaciones activas. Regístrelas o actívelas en el Catálogo de denominaciones; esta pantalla las carga al volver o al seleccionar Reintentar.",
-      "pending": "El resultado de la transacción es incierto. Reintente la misma transacción para recuperar su resultado antes de iniciar otra operación."
+      "pending": "El resultado de la transacción es incierto. Reintente la misma transacción para recuperar su resultado antes de iniciar otra operación.",
+      "configureAccounting": "Asigne una cuenta mayor a {{mapping}} en Mapeos de actividades financieras y vuelva a generar la vista previa de la transacción.",
+      "requestAccounting": "Solicite a un administrador contable autorizado que asigne una cuenta mayor a {{mapping}} y vuelva a generar la vista previa de la transacción.",
+      "recorded": "La transacción se registró, pero no se pudo cargar su comprobante. Reintentar solo carga el comprobante; la transacción no se vuelve a registrar."
     },
     "recovery": {
       "discard": "Descartar y empezar de nuevo",

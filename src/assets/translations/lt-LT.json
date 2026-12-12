@@ -404,7 +404,8 @@
       "sourceCashier": "Pasirinkite tinkamą lėšų turintį vyriausiąjį kasininką kaip šaltinį.",
       "cashier": "Šiam padaliniui ir darbo dienai nėra tinkamo kasininko paskyrimo.",
       "businessDate": "Darbo diena pasikeitė. Įkelkite puslapį iš naujo, kad gautumėte dabartinį kontekstą.",
-      "accounting": "Trūksta privalomų apskaitos sąsajų. Paprašykite įgalioto administratoriaus patikrinti saugyklos, kasos ir pradinių likučių priešpriešines sąskaitas."
+      "accounting": "Trūksta privalomų apskaitos sąsajų. Paprašykite įgalioto administratoriaus patikrinti saugyklos, kasos ir pradinių likučių priešpriešines sąskaitas.",
+      "accountingMapping": "Finansinei veiklai {{mapping}} nepriskirta jokia DK sąskaita, todėl šios operacijos negalima užregistruoti. Niekas nebuvo užregistruota."
     },
     "labels": {
       "businessDate": "Veiklos data",
@@ -456,7 +457,10 @@
       "opening": "Ši eiga skirta pradiniam saugyklos ir kasos atidarymui. Papildomoms lėšoms atviroje kasoje reikia leidžiamo grynųjų pervedimo; atidarymo negalima kartoti tą pačią darbo dieną ta pačia valiuta.",
       "denominations": "{{currency}} neturi aktyvių nominalų. Paprašykite įgalioto administratoriaus sukonfigūruoti katalogą. Peržiūra neprieinama; savavališkų grynųjų verčių įvesti negalima.",
       "configureDenominations": "{{currency}} neturi aktyvių nominalų. Užregistruokite arba aktyvuokite juos Nominalų kataloge; šis ekranas juos įkels, kai grįšite arba pasirinksite Bandyti dar kartą.",
-      "pending": "Operacijos rezultatas neaiškus. Prieš pradėdami kitą operaciją pakartokite tą pačią operaciją, kad gautumėte jos rezultatą."
+      "pending": "Operacijos rezultatas neaiškus. Prieš pradėdami kitą operaciją pakartokite tą pačią operaciją, kad gautumėte jos rezultatą.",
+      "configureAccounting": "Skiltyje „Finansinės veiklos žemėlapiai“ priskirkite {{mapping}} DK sąskaitą, tada dar kartą peržiūrėkite operaciją.",
+      "requestAccounting": "Paprašykite įgalioto apskaitos administratoriaus priskirti {{mapping}} DK sąskaitą, tada dar kartą peržiūrėkite operaciją.",
+      "recorded": "Operacija užregistruota, bet jos kvito nepavyko įkelti. Bandymas dar kartą įkelia tik kvitą; operacija iš naujo neregistruojama."
     },
     "recovery": {
       "discard": "Atmesti atkūrimą ir pradėti iš naujo",

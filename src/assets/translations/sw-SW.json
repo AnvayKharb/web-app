@@ -404,7 +404,8 @@
       "sourceCashier": "Chagua mtunza fedha mkuu anayestahili na mwenye fedha kama chanzo.",
       "cashier": "Hakuna mgawo wa mtunza fedha anayestahili kwa ofisi na tarehe hii ya biashara.",
       "businessDate": "Tarehe ya biashara imebadilika. Pakia ukurasa upya ili kupata muktadha wa sasa.",
-      "accounting": "Ulinganishaji wa akaunti unaohitajika haupo. Mwombe msimamizi mwenye ruhusa akague akaunti za hazina, pesa za mtunza fedha na akaunti ya upande wa pili ya salio la ufunguzi."
+      "accounting": "Ulinganishaji wa akaunti unaohitajika haupo. Mwombe msimamizi mwenye ruhusa akague akaunti za hazina, pesa za mtunza fedha na akaunti ya upande wa pili ya salio la ufunguzi.",
+      "accountingMapping": "Hakuna akaunti ya GL iliyounganishwa na shughuli ya kifedha {{mapping}}, kwa hivyo muamala huu hauwezi kurekodiwa. Hakuna kilichorekodiwa."
     },
     "labels": {
       "businessDate": "Tarehe ya Biashara",
@@ -456,7 +457,10 @@
       "opening": "Tumia utaratibu huu kufungua hazina na droo kwa mara ya kwanza. Fedha za ziada kwa droo iliyo wazi zinahitaji uhamisho unaoruhusiwa; ufunguzi hauwezi kurudiwa kwa tarehe ya biashara na sarafu ileile.",
       "denominations": "{{currency}} haina madhehebu amilifu. Mwombe msimamizi mwenye ruhusa asanidi orodha ya madhehebu. Hakiki haipatikani; thamani za pesa zisizoidhinishwa haziwezi kuingizwa.",
       "configureDenominations": "{{currency}} haina madhehebu hai. Yasajili au yawashe katika Orodha ya Madhehebu; skrini hii itayapakia utakaporudi au utakapochagua Jaribu tena.",
-      "pending": "Matokeo ya muamala hayajulikani. Jaribu tena muamala huohuo ili kupata matokeo kabla ya kuanza shughuli nyingine."
+      "pending": "Matokeo ya muamala hayajulikani. Jaribu tena muamala huohuo ili kupata matokeo kabla ya kuanza shughuli nyingine.",
+      "configureAccounting": "Unganisha akaunti ya GL na {{mapping}} katika Ramani za Shughuli za Kifedha, kisha hakiki muamala tena.",
+      "requestAccounting": "Mwombe msimamizi wa uhasibu mwenye ruhusa aunganishe akaunti ya GL na {{mapping}}, kisha hakiki muamala tena.",
+      "recorded": "Muamala umerekodiwa, lakini risiti yake haikuweza kupakiwa. Kujaribu tena hupakia risiti pekee; muamala haurekodiwi tena."
     },
     "recovery": {
       "discard": "Futa urejeshaji na uanze upya",
