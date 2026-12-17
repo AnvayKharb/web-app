@@ -29,6 +29,7 @@ export interface AcquisitionStageDetails {
   reason?: string | null;
   transactionId?: number | null;
   amount?: number | null;
+  amountExact?: string | null;
   currencyCode?: string | null;
   accountStatus?: string | null;
 }

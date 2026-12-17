@@ -115,10 +115,11 @@
                     <dd>{{ stage.details?.actorName }}</dd>
                   </div>
                 }
-                @if (stage.details?.amount !== null && stage.details?.amount !== undefined) {
+                @let amount = stage.details?.amountExact ?? stage.details?.amount;
+                @if (amount !== null && amount !== undefined) {
                   <div>
                     <dt>{{ 'acquisition.fields.amount' | translate }}</dt>
-                    <dd>{{ stage.details?.amount }} {{ stage.details?.currencyCode }}</dd>
+                    <dd>{{ amount }} {{ stage.details?.currencyCode }}</dd>
                   </div>
                 }
                 @if (stage.details?.reason) {

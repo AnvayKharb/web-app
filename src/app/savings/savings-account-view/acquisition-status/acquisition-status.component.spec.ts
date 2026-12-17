@@ -221,6 +221,32 @@ describe('AcquisitionStatusComponent', () => {
     expect(stageText[1]).toContain('acquisition.notAvailable');
   });
 
+  it.each([
+    [
+      'uses the exact decimal from the backend',
+      '9007199254740.123456',
+      9007199254740.123,
+      '9007199254740.123456'
+    ],
+    [
+      'supports older responses with numeric amounts',
+      undefined,
+      0,
+      '0'
+    ]
+  ])('%s', async (_description, amountExact, amount, expectedAmount) => {
+    const deposit = board.stages.find((stage) => stage.code === 'DEPOSIT')!;
+    await setup(
+      of({
+        ...board,
+        stages: [{ ...deposit, status: 'COMPLETED', details: { amount, amountExact, currencyCode: 'USD' } }]
+      })
+    );
+
+    const details = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.stage dd'));
+    expect(details.map((detail) => detail.textContent?.trim())).toContain(`${expectedAmount} USD`);
+  });
+
   it('uses an accessible translated fallback instead of leaking an unknown backend enum', async () => {
     const unknownStatusBoard: AcquisitionBoard = {
       ...board,
