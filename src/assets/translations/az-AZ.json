@@ -13912,5 +13912,26 @@
       "INTEREST_VAT": "Faizə görə ƏDV",
       "FEE_VAT": "Komissiya üzrə ƏDV"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "ƏDV bölgüsü",
+    "exportExcel": "Excel-ə ixrac et",
+    "loading": "ƏDV bölgüsü yüklənir…",
+    "projected": "Proqnozlaşdırılan məbləğlər: kredit hələ verilməyib.",
+    "partial": "Bəzi ƏDV məlumatları əlçatan deyil.",
+    "legend": "… Əlçatan deyil · — Tətbiq edilmir",
+    "exempt": "Bu kredit məhsulu ƏDV-dən azaddır.",
+    "notConfigured": "Bu kredit məhsulu üçün ƏDV konfiqurasiya edilməyib.",
+    "forbidden": "ƏDV bölgüsünə baxmaq üçün icazəniz yoxdur.",
+    "stale": "ƏDV bölgüsü göstərilən məbləğlərlə uyğun gəlmir. Krediti yenidən yükləyin.",
+    "unavailableService": "ƏDV bölgüsü əlçatan deyil. İlkin məbləğlər göstərilir.",
+    "vat": "ƏDV",
+    "ordinaryInterest": "Adi faiz",
+    "lateInterest": "Gecikmə faizi",
+    "otherPenalties": "Digər cərimələr",
+    "unavailable": "Əlçatan deyil",
+    "notApplicable": "Tətbiq edilmir",
+    "agreedCalendar": "Razılaşdırılmış təqvim (müqavilə)",
+    "agreedCalendarNote": "Müqavilədə razılaşdırılmış məbləğlər. Yenidən hesablanmır və yuvarlaqlaşdırma və ya sonrakı dəyişikliklər səbəbindən yuxarıdakı cədvəldən fərqlənə bilər."
   }
 }

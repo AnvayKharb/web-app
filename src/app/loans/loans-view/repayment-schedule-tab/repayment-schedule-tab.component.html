@@ -8,11 +8,56 @@
 
 <div class="container">
   @if (!forEditing) {
-    <div class="layout-row m-t-20 align-end align-items-center">
+    <div class="layout-row m-t-20 align-end align-items-center gap-10px">
+      @if (vatState === 'ready') {
+        <mat-slide-toggle
+          class="vat-toggle"
+          [checked]="showVatBreakdown"
+          (change)="toggleVatBreakdown($event.checked)"
+          data-testid="vat-breakdown-toggle"
+        >
+          {{ 'mxIva.showBreakdown' | translate }}
+        </mat-slide-toggle>
+        <button mat-raised-button color="primary" (click)="exportToExcel()" data-testid="export-excel">
+          <fa-icon icon="file-excel" class="m-r-10"></fa-icon>{{ 'mxIva.exportExcel' | translate }}
+        </button>
+      }
       <button mat-raised-button color="primary" (click)="exportToPDF()">
         <fa-icon icon="download" class="m-r-10"></fa-icon>{{ 'labels.buttons.Export to PDF' | translate }}
       </button>
     </div>
+    @if (vatState !== 'idle') {
+      <div class="vat-status m-t-10" data-testid="vat-status" [attr.data-state]="vatState">
+        @switch (vatState) {
+          @case ('loading') {
+            <span>{{ 'mxIva.loading' | translate }}</span>
+          }
+          @case ('ready') {
+            @if (vatBreakdown?.scheduleBasis === 'PROJECTED') {
+              <span>{{ 'mxIva.projected' | translate }}</span>
+            }
+            @if (vatBreakdown?.dataAvailability !== 'COMPLETE') {
+              <span class="vat-warning">{{ 'mxIva.partial' | translate }}</span>
+            }
+            <span class="vat-legend">{{ 'mxIva.legend' | translate }}</span>
+          }
+          @case ('notApplicable') {
+            <span>{{
+              (vatBreakdown?.taxState === 'EXEMPT' ? 'mxIva.exempt' : 'mxIva.notConfigured') | translate
+            }}</span>
+          }
+          @case ('forbidden') {
+            <span class="vat-warning">{{ 'mxIva.forbidden' | translate }}</span>
+          }
+          @case ('stale') {
+            <span class="vat-warning">{{ 'mxIva.stale' | translate }}</span>
+          }
+          @default {
+            <span class="vat-warning">{{ 'mxIva.unavailableService' | translate }}</span>
+          }
+        }
+      </div>
+    }
   }
 
   @if (!forEditing) {
@@ -60,7 +105,13 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Balance Of Loan' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.principalLoanBalanceOutstanding"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.principalLoanBalanceOutstanding | formatNumber }}
         </td>
         <td mat-footer-cell class="r-amount" *matFooterCellDef>&nbsp;</td>
@@ -69,10 +120,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Principal Due' | translate }}
         </th>
-        <td mat-cell class="check r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="check r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.principalDue"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.principalDue | formatNumber }}
         </td>
-        <td mat-footer-cell class="check r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="check r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalPrincipalExpected"
+        >
           <b>
             {{
               repaymentScheduleDetails?.totalPrincipalExpected | currency: currencyCode : 'symbol-narrow' : '1.2-2'
@@ -84,10 +146,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Interest' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.interestOriginalDue"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.interestOriginalDue | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalInterestCharged"
+        >
           <b>
             {{ repaymentScheduleDetails?.totalInterestCharged | currency: currencyCode : 'symbol-narrow' : '1.2-2' }}
           </b>
@@ -97,10 +170,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Fees' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.feeChargesDue"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.feeChargesDue | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalFeeChargesCharged"
+        >
           <b>
             {{ repaymentScheduleDetails?.totalFeeChargesCharged | currency: currencyCode : 'symbol-narrow' : '1.2-2' }}
           </b>
@@ -110,10 +194,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Penalties' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.penaltyChargesDue"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.penaltyChargesDue | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalPenaltyChargesCharged"
+        >
           <b>
             {{
               repaymentScheduleDetails?.totalPenaltyChargesCharged | currency: currencyCode : 'symbol-narrow' : '1.2-2'
@@ -125,10 +220,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Due' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.totalDueForPeriod"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.totalDueForPeriod | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalRepaymentExpected"
+        >
           <b>
             {{ repaymentScheduleDetails?.totalRepaymentExpected | currency: currencyCode : 'symbol-narrow' : '1.2-2' }}
           </b>
@@ -138,10 +244,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Paid' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.totalPaidForPeriod"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.totalPaidForPeriod | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalRepayment"
+        >
           <b> {{ repaymentScheduleDetails?.totalRepayment | currency: currencyCode : 'symbol-narrow' : '1.2-2' }} </b>
         </td>
       </ng-container>
@@ -149,10 +266,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.In advance' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.totalPaidInAdvanceForPeriod"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.totalPaidInAdvanceForPeriod | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalPaidInAdvance"
+        >
           <b>
             {{ repaymentScheduleDetails?.totalPaidInAdvance | currency: currencyCode : 'symbol-narrow' : '1.2-2' }}
           </b>
@@ -162,10 +290,21 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Late' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [attr.data-value]="item.totalPaidLateForPeriod"
+          [ngClass]="installmentStyle(item)"
+        >
           {{ item.totalPaidLateForPeriod | formatNumber }}
         </td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalPaidLate"
+        >
           <b> {{ repaymentScheduleDetails?.totalPaidLate | currency: currencyCode : 'symbol-narrow' : '1.2-2' }} </b>
         </td>
       </ng-container>
@@ -174,10 +313,21 @@
           <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
             {{ 'labels.inputs.Waived' | translate }}
           </th>
-          <td mat-cell class="r-amount" *matCellDef="let item" [ngClass]="installmentStyle(item)">
+          <td
+            mat-cell
+            class="r-amount"
+            *matCellDef="let item"
+            [attr.data-value]="item.totalWaivedForPeriod"
+            [ngClass]="installmentStyle(item)"
+          >
             {{ item.totalWaivedForPeriod | formatNumber }}
           </td>
-          <td mat-footer-cell class="r-amount" *matFooterCellDef>
+          <td
+            mat-footer-cell
+            class="r-amount"
+            *matFooterCellDef
+            [attr.data-value]="repaymentScheduleDetails?.totalWaived"
+          >
             <b> {{ repaymentScheduleDetails?.totalWaived | currency: currencyCode : 'symbol-narrow' : '1.2-2' }} </b>
           </td>
         </ng-container>
@@ -193,10 +343,238 @@
         <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
           {{ 'labels.inputs.Outstanding' | translate }}
         </th>
-        <td mat-cell class="r-amount" *matCellDef="let item">{{ item.totalOutstandingForPeriod | formatNumber }}</td>
-        <td mat-footer-cell class="r-amount" *matFooterCellDef>
+        <td mat-cell class="r-amount" *matCellDef="let item" [attr.data-value]="item.totalOutstandingForPeriod">
+          {{ item.totalOutstandingForPeriod | formatNumber }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="repaymentScheduleDetails?.totalOutstanding"
+        >
           <b> {{ repaymentScheduleDetails?.totalOutstanding | currency: currencyCode : 'symbol-narrow' : '1.2-2' }} </b>
         </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaInterest">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
+          {{ 'labels.inputs.Interest' | translate }}
+        </th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.interest?.value"
+          [matTooltip]="vatCellsFor(item)?.interest?.tooltip ? (vatCellsFor(item)?.interest?.tooltip | translate) : ''"
+        >
+          {{ vatCellsFor(item)?.interest?.value | mxIvaAmount: vatFractionDigits
+          }}{{ vatCellsFor(item)?.interest?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.interest?.value"
+          [matTooltip]="vatTotals?.interest?.tooltip ? (vatTotals?.interest?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.interest?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.interest?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaInterestVat">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>{{ 'mxIva.vat' | translate }}</th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.interestVat?.value"
+          [matTooltip]="
+            vatCellsFor(item)?.interestVat?.tooltip ? (vatCellsFor(item)?.interestVat?.tooltip | translate) : ''
+          "
+        >
+          {{ vatCellsFor(item)?.interestVat?.value | mxIvaAmount: vatFractionDigits
+          }}{{ vatCellsFor(item)?.interestVat?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.interestVat?.value"
+          [matTooltip]="vatTotals?.interestVat?.tooltip ? (vatTotals?.interestVat?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.interestVat?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.interestVat?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaFees">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
+          {{ 'labels.inputs.Fees' | translate }}
+        </th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.fees?.value"
+          [matTooltip]="vatCellsFor(item)?.fees?.tooltip ? (vatCellsFor(item)?.fees?.tooltip | translate) : ''"
+        >
+          {{ vatCellsFor(item)?.fees?.value | mxIvaAmount: vatFractionDigits }}{{ vatCellsFor(item)?.fees?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.fees?.value"
+          [matTooltip]="vatTotals?.fees?.tooltip ? (vatTotals?.fees?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.fees?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.fees?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaFeesVat">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>{{ 'mxIva.vat' | translate }}</th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.feesVat?.value"
+          [matTooltip]="vatCellsFor(item)?.feesVat?.tooltip ? (vatCellsFor(item)?.feesVat?.tooltip | translate) : ''"
+        >
+          {{ vatCellsFor(item)?.feesVat?.value | mxIvaAmount: vatFractionDigits
+          }}{{ vatCellsFor(item)?.feesVat?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.feesVat?.value"
+          [matTooltip]="vatTotals?.feesVat?.tooltip ? (vatTotals?.feesVat?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.feesVat?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.feesVat?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaLateInterest">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
+          {{ 'labels.inputs.Interest' | translate }}
+        </th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.lateInterest?.value"
+          [matTooltip]="
+            vatCellsFor(item)?.lateInterest?.tooltip ? (vatCellsFor(item)?.lateInterest?.tooltip | translate) : ''
+          "
+        >
+          {{ vatCellsFor(item)?.lateInterest?.value | mxIvaAmount: vatFractionDigits
+          }}{{ vatCellsFor(item)?.lateInterest?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.lateInterest?.value"
+          [matTooltip]="vatTotals?.lateInterest?.tooltip ? (vatTotals?.lateInterest?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.lateInterest?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.lateInterest?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaLateInterestVat">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>{{ 'mxIva.vat' | translate }}</th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.lateInterestVat?.value"
+          [matTooltip]="
+            vatCellsFor(item)?.lateInterestVat?.tooltip ? (vatCellsFor(item)?.lateInterestVat?.tooltip | translate) : ''
+          "
+        >
+          {{ vatCellsFor(item)?.lateInterestVat?.value | mxIvaAmount: vatFractionDigits
+          }}{{ vatCellsFor(item)?.lateInterestVat?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.lateInterestVat?.value"
+          [matTooltip]="vatTotals?.lateInterestVat?.tooltip ? (vatTotals?.lateInterestVat?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.lateInterestVat?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.lateInterestVat?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="ivaOtherPenalties">
+        <th mat-header-cell class="r-amount mat-header-cell" *matHeaderCellDef>
+          {{ 'mxIva.otherPenalties' | translate }}
+        </th>
+        <td
+          mat-cell
+          class="r-amount"
+          *matCellDef="let item"
+          [ngClass]="installmentStyle(item)"
+          [attr.data-value]="vatCellsFor(item)?.otherPenalties?.value"
+          [matTooltip]="
+            vatCellsFor(item)?.otherPenalties?.tooltip ? (vatCellsFor(item)?.otherPenalties?.tooltip | translate) : ''
+          "
+        >
+          {{ vatCellsFor(item)?.otherPenalties?.value | mxIvaAmount: vatFractionDigits
+          }}{{ vatCellsFor(item)?.otherPenalties?.marker }}
+        </td>
+        <td
+          mat-footer-cell
+          class="r-amount"
+          *matFooterCellDef
+          [attr.data-value]="vatTotals?.otherPenalties?.value"
+          [matTooltip]="vatTotals?.otherPenalties?.tooltip ? (vatTotals?.otherPenalties?.tooltip | translate) : ''"
+        >
+          <b
+            >{{ vatTotals?.otherPenalties?.value | mxIvaAmount: vatFractionDigits : currencyCode
+            }}{{ vatTotals?.otherPenalties?.marker }}</b
+          >
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="vat-lead">
+        <th mat-header-cell *matHeaderCellDef [attr.colspan]="7"></th>
+      </ng-container>
+      <ng-container matColumnDef="vat-interest">
+        <th mat-header-cell class="center mat-header-cell vat-group" *matHeaderCellDef [attr.colspan]="2">
+          {{ 'mxIva.ordinaryInterest' | translate }}
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="vat-fees">
+        <th mat-header-cell class="center mat-header-cell vat-group" *matHeaderCellDef [attr.colspan]="2">
+          {{ 'labels.inputs.Fees' | translate }}
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="vat-late-interest">
+        <th mat-header-cell class="center mat-header-cell vat-group" *matHeaderCellDef [attr.colspan]="2">
+          {{ 'mxIva.lateInterest' | translate }}
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="vat-other">
+        <th mat-header-cell *matHeaderCellDef></th>
+      </ng-container>
+      <ng-container matColumnDef="vat-tail">
+        <th mat-header-cell *matHeaderCellDef [attr.colspan]="6"></th>
       </ng-container>
       <ng-container matColumnDef="header">
         <th mat-header-cell *matHeaderCellDef [attr.colspan]="5"></th>
@@ -207,7 +585,7 @@
         </th>
       </ng-container>
       <ng-container matColumnDef="header-total-cost">
-        <th mat-header-cell class="center mat-header-cell" *matHeaderCellDef [attr.colspan]="3">
+        <th mat-header-cell class="center mat-header-cell" *matHeaderCellDef [attr.colspan]="vatView ? 7 : 3">
           {{ 'labels.inputs.Total Cost of Loan' | translate }}
         </th>
       </ng-container>
@@ -220,9 +598,15 @@
         mat-header-row
         *matHeaderRowDef="['header', 'header-amount', 'header-total-cost', 'header-installment-totals']"
       ></tr>
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns" class="table-row"></tr>
-      <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+      @if (vatView) {
+        <tr
+          mat-header-row
+          *matHeaderRowDef="['vat-lead', 'vat-interest', 'vat-fees', 'vat-late-interest', 'vat-other', 'vat-tail']"
+        ></tr>
+      }
+      <tr mat-header-row *matHeaderRowDef="scheduleColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: scheduleColumns" class="table-row"></tr>
+      <tr mat-footer-row *matFooterRowDef="scheduleColumns"></tr>
     </table>
   }
 

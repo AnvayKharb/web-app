@@ -13924,5 +13924,26 @@
       "INTEREST_VAT": "Procentu PVN",
       "FEE_VAT": "Maksas PVN"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "PVN sadalījums",
+    "exportExcel": "Eksportēt uz Excel",
+    "loading": "Notiek PVN sadalījuma ielāde…",
+    "projected": "Prognozētās summas: aizdevums vēl nav izmaksāts.",
+    "partial": "Daži PVN dati nav pieejami.",
+    "legend": "… Nav pieejams · — Nav piemērojams",
+    "exempt": "Šis aizdevuma produkts ir atbrīvots no PVN.",
+    "notConfigured": "Šim aizdevuma produktam PVN nav konfigurēts.",
+    "forbidden": "Jums nav atļaujas skatīt PVN sadalījumu.",
+    "stale": "PVN sadalījums neatbilst parādītajām summām. Ielādējiet aizdevumu vēlreiz.",
+    "unavailableService": "PVN sadalījums nav pieejams. Tiek rādītas sākotnējās summas.",
+    "vat": "PVN",
+    "ordinaryInterest": "Parastie procenti",
+    "lateInterest": "Nokavējuma procenti",
+    "otherPenalties": "Citi sodi",
+    "unavailable": "Nav pieejams",
+    "notApplicable": "Nav piemērojams",
+    "agreedCalendar": "Saskaņotais grafiks (līgumā)",
+    "agreedCalendarNote": "Līgumā saskaņotās summas. Tās netiek pārrēķinātas un noapaļošanas vai vēlāku izmaiņu dēļ var atšķirties no iepriekš redzamā grafika."
   }
 }

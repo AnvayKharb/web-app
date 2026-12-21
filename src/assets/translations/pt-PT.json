@@ -13924,5 +13924,26 @@
       "INTEREST_VAT": "IVA sobre juros",
       "FEE_VAT": "IVA sobre encargos"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "Discriminação do IVA",
+    "exportExcel": "Exportar para Excel",
+    "loading": "A carregar a discriminação do IVA…",
+    "projected": "Montantes previstos: o empréstimo ainda não foi desembolsado.",
+    "partial": "Alguns dados do IVA não estão disponíveis.",
+    "legend": "… Indisponível · — Não aplicável",
+    "exempt": "Este produto de empréstimo está isento de IVA.",
+    "notConfigured": "O IVA não está configurado para este produto de empréstimo.",
+    "forbidden": "Não tem permissão para consultar a discriminação do IVA.",
+    "stale": "A discriminação do IVA não corresponde aos montantes apresentados. Recarregue o empréstimo para a ver.",
+    "unavailableService": "A discriminação do IVA não está disponível. São apresentados os montantes originais.",
+    "vat": "IVA",
+    "ordinaryInterest": "Juros ordinários",
+    "lateInterest": "Juros de mora",
+    "otherPenalties": "Outras penalizações",
+    "unavailable": "Indisponível",
+    "notApplicable": "Não aplicável",
+    "agreedCalendar": "Calendário acordado (contratual)",
+    "agreedCalendarNote": "Montantes acordados no contrato. Não são recalculados e podem diferir do plano acima por arredondamento ou alterações posteriores."
   }
 }

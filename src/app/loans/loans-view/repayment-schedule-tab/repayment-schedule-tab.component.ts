@@ -14,12 +14,14 @@ import {
   EventEmitter,
   inject,
   Input,
+  LOCALE_ID,
   OnChanges,
   OnInit,
   Output,
   SimpleChanges
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { Dates } from 'app/core/utils/dates';
@@ -59,9 +61,40 @@ import {
   MatFooterRow
 } from '@angular/material/table';
 import { MatTooltip } from '@angular/material/tooltip';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { TranslateService } from '@ngx-translate/core';
 import { DateFormatPipe } from '../../../pipes/date-format.pipe';
 import { FormatNumberPipe } from '../../../pipes/format-number.pipe';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
+import { MxIvaBreakdown, MxIvaScheduleInstallment, MxIvaViewState } from 'app/loans/mx-iva/mx-iva.model';
+import { MxIvaService } from 'app/loans/mx-iva/mx-iva.service';
+import { MxIvaAmountPipe } from 'app/loans/mx-iva/mx-iva-amount.pipe';
+import { MxIvaCell, addExact, amountCell, plainCell, sameAmount, vatCell } from 'app/loans/mx-iva/mx-iva-amount';
+import { exportTableToExcel } from 'app/loans/mx-iva/mx-iva-table-export';
+
+/** VAT breakdown cells of one schedule row, in display order. */
+export interface ScheduleVatCells {
+  interest: MxIvaCell;
+  interestVat: MxIvaCell;
+  fees: MxIvaCell;
+  feesVat: MxIvaCell;
+  lateInterest: MxIvaCell;
+  lateInterestVat: MxIvaCell;
+  otherPenalties: MxIvaCell;
+}
+
+/** Columns that replace the native interest, fees and penalties columns in the VAT breakdown view. */
+export const SCHEDULE_VAT_COLUMNS = [
+  'ivaInterest',
+  'ivaInterestVat',
+  'ivaFees',
+  'ivaFeesVat',
+  'ivaLateInterest',
+  'ivaLateInterestVat',
+  'ivaOtherPenalties'
+];
+
+const EMPTY_CELL: MxIvaCell = { value: null, marker: null, tooltip: null };
 
 @Component({
   selector: 'mifosx-repayment-schedule-tab',
@@ -89,7 +122,9 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
     MatTooltip,
     CurrencyPipe,
     DateFormatPipe,
-    FormatNumberPipe
+    FormatNumberPipe,
+    MatSlideToggle,
+    MxIvaAmountPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -99,6 +134,9 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
   private dateUtils = inject(Dates);
   private dialog = inject(MatDialog);
   private cdr = inject(ChangeDetectorRef);
+  private mxIvaService = inject(MxIvaService);
+  private translate = inject(TranslateService);
+  private locale = inject(LOCALE_ID);
 
   /** Currency Code */
   @Input() currencyCode: string;
@@ -155,6 +193,21 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
 
   businessDate: Date = new Date();
 
+  /** VAT breakdown from the MX IVA plugin (`enableMxIva`); `idle` keeps the native view unchanged. */
+  vatState: MxIvaViewState = 'idle';
+  vatBreakdown: MxIvaBreakdown | null = null;
+  /** The user can switch back to the native columns while the breakdown is shown. */
+  showVatBreakdown = true;
+  vatCells = new Map<RepaymentSchedulePeriod, ScheduleVatCells>();
+  vatTotals: ScheduleVatCells | null = null;
+  vatFractionDigits = 2;
+  /** Only the persisted schedule of the loan view gets a breakdown; previews and editing do not. */
+  private scheduleFromRoute = false;
+  private loanId: number | null = null;
+  private vatRequest: Subscription | null = null;
+  /** Loan and schedule the current breakdown request or result belongs to. */
+  private vatSource: { loanId: number; periods: RepaymentSchedulePeriod[] } | null = null;
+
   private destroyRef = inject(DestroyRef);
 
   /**
@@ -168,13 +221,21 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
   ngOnInit() {
     if (this.route.parent) {
       this.route.parent.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-        next: (data: { loanDetailsData: { repaymentSchedule?: RepaymentSchedule; currency?: { code: string } } }) => {
+        next: (data: {
+          loanDetailsData: { id?: number; repaymentSchedule?: RepaymentSchedule; currency?: { code: string } };
+        }) => {
+          if (!this.repaymentScheduleDetails && data.loanDetailsData?.repaymentSchedule) {
+            this.scheduleFromRoute = true;
+          }
+          this.loanId = data.loanDetailsData?.id ?? null;
           this.loanDetailsDataRepaymentSchedule =
             data.loanDetailsData?.repaymentSchedule ?? this.getDefaultRepaymentSchedule();
           if (data.loanDetailsData?.currency?.code) {
             this.currencyCode = data.loanDetailsData.currency.code;
           }
           this.initializeRepaymentSchedule();
+          this.loadVatBreakdown();
+          this.cdr.markForCheck();
         },
         error: (err) => {
           console.error('Failed to load loan repayment schedule data:', err);
@@ -264,6 +325,158 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
     return '';
   }
 
+  /** True when the VAT breakdown columns replace the native interest, fees and penalties columns. */
+  get vatView(): boolean {
+    return this.vatState === 'ready' && this.showVatBreakdown && !this.forEditing;
+  }
+
+  /** Columns of the main table in the current view. */
+  get scheduleColumns(): string[] {
+    if (!this.vatView) {
+      return this.displayedColumns;
+    }
+    const columns = [...this.displayedColumns];
+    columns.splice(columns.indexOf('interest'), 3, ...SCHEDULE_VAT_COLUMNS);
+    return columns;
+  }
+
+  toggleVatBreakdown(show: boolean): void {
+    this.showVatBreakdown = show;
+    this.cdr.markForCheck();
+  }
+
+  vatCellsFor(period: RepaymentSchedulePeriod): ScheduleVatCells | null {
+    return this.vatCells.get(period) ?? null;
+  }
+
+  private loadVatBreakdown(): void {
+    const periods = this.repaymentScheduleDetails?.periods;
+    if (this.vatSource && this.vatSource.loanId === this.loanId && this.vatSource.periods === periods) {
+      // The same loan and schedule were emitted again: keep the request or result already there.
+      return;
+    }
+    // Nothing from another loan or an earlier schedule may stay on screen.
+    this.vatRequest?.unsubscribe();
+    this.vatRequest = null;
+    this.vatSource = null;
+    this.vatBreakdown = null;
+    this.vatCells = new Map();
+    this.vatTotals = null;
+    if (this.forEditing || !this.scheduleFromRoute || !this.loanId || !this.mxIvaService.enabled) {
+      this.vatState = 'idle';
+      return;
+    }
+    this.vatSource = { loanId: this.loanId, periods };
+    this.vatState = 'loading';
+    this.vatRequest = this.mxIvaService
+      .getBreakdown(this.loanId, ['repaymentSchedule'])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        // The schedule shown may have been replaced while the request was in flight.
+        if (periods !== this.repaymentScheduleDetails?.periods) {
+          return;
+        }
+        this.vatBreakdown = result.breakdown ?? null;
+        this.vatState = result.state === 'ready' ? this.applyVatBreakdown(result.breakdown) : result.state;
+        this.cdr.markForCheck();
+      });
+  }
+
+  /**
+   * Builds the VAT cells when the breakdown was taken from the same native amounts as the schedule
+   * shown. Native schedule and breakdown are separate reads, so any difference (a payment made in
+   * between, for example) marks the breakdown as stale instead of mixing two snapshots.
+   */
+  private applyVatBreakdown(breakdown: MxIvaBreakdown): MxIvaViewState {
+    const digits = breakdown.currencyDigits ?? 2;
+    const periods = this.repaymentScheduleDetails?.periods ?? [];
+    const installments = periods.filter((period) => period.period);
+    const rows = breakdown.repaymentSchedule ?? [];
+    const byNumber = new Map<number, MxIvaScheduleInstallment>(
+      rows.map((row) => [
+        row.installment,
+        row
+      ])
+    );
+    const consistent =
+      rows.length === installments.length &&
+      installments.every((period) => {
+        const row = byNumber.get(period.period);
+        const native = row?.nativeAmounts;
+        return (
+          !!native &&
+          sameAmount(native.principalDue, period.principalDue, digits) &&
+          sameAmount(native.interestDue, period.interestOriginalDue, digits) &&
+          sameAmount(native.feeChargesDue, period.feeChargesDue, digits) &&
+          sameAmount(native.penaltyChargesDue, period.penaltyChargesDue, digits) &&
+          sameAmount(native.totalDue, period.totalDueForPeriod, digits) &&
+          sameAmount(native.totalOutstanding, period.totalOutstandingForPeriod, digits)
+        );
+      });
+    if (!consistent) {
+      return 'stale';
+    }
+    this.vatFractionDigits = digits;
+    this.vatCells = new Map();
+    const disbursement = breakdown.disbursementCharges;
+    for (const period of periods) {
+      const row = period.period ? byNumber.get(period.period) : null;
+      if (row) {
+        this.vatCells.set(period, {
+          interest: amountCell(row.ordinaryInterest),
+          interestVat: vatCell(row.ordinaryInterest),
+          fees: amountCell(row.fees),
+          feesVat: vatCell(row.fees),
+          lateInterest: amountCell(row.moratoryInterest),
+          lateInterestVat: vatCell(row.moratoryInterest),
+          otherPenalties: plainCell(row.otherPenalties)
+        });
+      } else if (!period.period && disbursement && (period.feeChargesDue ?? 0) > 0) {
+        // Charges due at disbursement appear in the native disbursement row.
+        this.vatCells.set(period, {
+          interest: EMPTY_CELL,
+          interestVat: EMPTY_CELL,
+          fees: amountCell(disbursement.fees),
+          feesVat: vatCell(disbursement.fees),
+          lateInterest: EMPTY_CELL,
+          lateInterestVat: EMPTY_CELL,
+          otherPenalties: EMPTY_CELL
+        });
+      }
+    }
+    const totals = breakdown.totals;
+    const withDisbursement = (installmentsCell: MxIvaCell, disbursementCell: MxIvaCell | null): MxIvaCell => {
+      if (!disbursementCell || installmentsCell.marker || disbursementCell.marker) {
+        return installmentsCell.marker || !disbursementCell ? installmentsCell : disbursementCell;
+      }
+      return { ...installmentsCell, value: addExact(installmentsCell.value, disbursementCell.value) };
+    };
+    const disbursementFees = disbursement ? amountCell(disbursement.fees) : null;
+    const disbursementFeesVat = disbursement ? vatCell(disbursement.fees) : null;
+    this.vatTotals = totals
+      ? {
+          interest: amountCell(totals.ordinaryInterest),
+          interestVat: vatCell(totals.ordinaryInterest),
+          fees: withDisbursement(amountCell(totals.fees), disbursementFees),
+          feesVat: withDisbursement(vatCell(totals.fees), disbursementFeesVat),
+          lateInterest: amountCell(totals.moratoryInterest),
+          lateInterestVat: vatCell(totals.moratoryInterest),
+          otherPenalties: plainCell(totals.otherPenalties)
+        }
+      : null;
+    return 'ready';
+  }
+
+  async exportToExcel(): Promise<void> {
+    const table = document.getElementById('repaymentSchedule') as HTMLTableElement | null;
+    if (!table) {
+      return;
+    }
+    const businessDate = this.dateUtils.formatDate(this.settingsService.businessDate, Dates.DEFAULT_DATEFORMAT);
+    const title = this.translate.instant('labels.inputs.Repayment Schedule') as string;
+    await exportTableToExcel(table, title, `repaymentschedule-${businessDate}.xlsx`, title, this.vatFractionDigits);
+  }
+
   exportToPDF() {
     const businessDate = this.dateUtils.formatDate(this.settingsService.businessDate, Dates.DEFAULT_DATEFORMAT);
     const fileName = `repaymentschedule-${businessDate}.pdf`;
@@ -271,7 +484,7 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
     const options: jsPDFOptions = {
       orientation: 'l',
       unit: 'in',
-      format: 'letter',
+      format: this.vatView ? 'a3' : 'letter',
       precision: 2,
       compress: true,
       putOnlyUsedFonts: true

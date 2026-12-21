@@ -13924,5 +13924,26 @@
       "INTEREST_VAT": "IVA sugli interessi",
       "FEE_VAT": "IVA sugli oneri"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "Dettaglio IVA",
+    "exportExcel": "Esporta in Excel",
+    "loading": "Caricamento del dettaglio IVA…",
+    "projected": "Importi previsti: il prestito non è stato erogato.",
+    "partial": "Alcuni dettagli IVA non sono disponibili.",
+    "legend": "… Non disponibile · — Non applicabile",
+    "exempt": "Questo prodotto di prestito è esente da IVA.",
+    "notConfigured": "L'IVA non è configurata per questo prodotto di prestito.",
+    "forbidden": "Non hai l'autorizzazione per visualizzare il dettaglio IVA.",
+    "stale": "Il dettaglio IVA non corrisponde agli importi mostrati. Ricarica il prestito per visualizzarlo.",
+    "unavailableService": "Il dettaglio IVA non è disponibile. Vengono mostrati gli importi originali.",
+    "vat": "IVA",
+    "ordinaryInterest": "Interessi ordinari",
+    "lateInterest": "Interessi di mora",
+    "otherPenalties": "Altre penali",
+    "unavailable": "Non disponibile",
+    "notApplicable": "Non applicabile",
+    "agreedCalendar": "Piano concordato (contrattuale)",
+    "agreedCalendarNote": "Importi concordati nel contratto. Non vengono ricalcolati e possono differire dal piano sopra per arrotondamenti o modifiche successive."
   }
 }

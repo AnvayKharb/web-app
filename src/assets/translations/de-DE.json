@@ -13926,5 +13926,26 @@
       "INTEREST_VAT": "MwSt. auf Zinsen",
       "FEE_VAT": "MwSt. auf Gebühren"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "MwSt.-Aufschlüsselung",
+    "exportExcel": "Nach Excel exportieren",
+    "loading": "MwSt.-Aufschlüsselung wird geladen…",
+    "projected": "Voraussichtliche Beträge: Das Darlehen wurde noch nicht ausgezahlt.",
+    "partial": "Einige MwSt.-Angaben sind nicht verfügbar.",
+    "legend": "… Nicht verfügbar · — Nicht zutreffend",
+    "exempt": "Dieses Darlehensprodukt ist von der MwSt. befreit.",
+    "notConfigured": "Für dieses Darlehensprodukt ist keine MwSt. konfiguriert.",
+    "forbidden": "Sie haben keine Berechtigung, die MwSt.-Aufschlüsselung anzuzeigen.",
+    "stale": "Die MwSt.-Aufschlüsselung stimmt nicht mit den angezeigten Beträgen überein. Laden Sie das Darlehen neu, um sie anzuzeigen.",
+    "unavailableService": "Die MwSt.-Aufschlüsselung ist nicht verfügbar. Es werden die ursprünglichen Beträge angezeigt.",
+    "vat": "MwSt.",
+    "ordinaryInterest": "Ordentliche Zinsen",
+    "lateInterest": "Verzugszinsen",
+    "otherPenalties": "Sonstige Strafgebühren",
+    "unavailable": "Nicht verfügbar",
+    "notApplicable": "Nicht zutreffend",
+    "agreedCalendar": "Vereinbarter Tilgungsplan (vertraglich)",
+    "agreedCalendarNote": "Vertraglich vereinbarte Beträge. Sie werden nicht neu berechnet und können durch Rundung oder spätere Änderungen vom obigen Plan abweichen."
   }
 }

@@ -13924,5 +13924,26 @@
       "INTEREST_VAT": "VAT ya riba",
       "FEE_VAT": "VAT ya ada"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "Mchanganuo wa VAT",
+    "exportExcel": "Hamisha kwenda Excel",
+    "loading": "Inapakia mchanganuo wa VAT…",
+    "projected": "Kiasi kinachotarajiwa: mkopo bado haujatolewa.",
+    "partial": "Baadhi ya taarifa za VAT hazipatikani.",
+    "legend": "… Haipatikani · — Haitumiki",
+    "exempt": "Bidhaa hii ya mkopo imesamehewa VAT.",
+    "notConfigured": "VAT haijasanidiwa kwa bidhaa hii ya mkopo.",
+    "forbidden": "Huna ruhusa ya kuona mchanganuo wa VAT.",
+    "stale": "Mchanganuo wa VAT haulingani na kiasi kinachoonyeshwa. Pakia mkopo upya.",
+    "unavailableService": "Mchanganuo wa VAT haupatikani. Kiasi cha awali kinaonyeshwa.",
+    "vat": "VAT",
+    "ordinaryInterest": "Riba ya kawaida",
+    "lateInterest": "Riba ya kuchelewa",
+    "otherPenalties": "Adhabu nyingine",
+    "unavailable": "Haipatikani",
+    "notApplicable": "Haitumiki",
+    "agreedCalendar": "Ratiba iliyokubaliwa (ya mkataba)",
+    "agreedCalendarNote": "Kiasi kama kilivyokubaliwa kwenye mkataba. Hakihesabiwi upya na kinaweza kutofautiana na ratiba iliyo juu kwa sababu ya kuzungushwa au mabadiliko ya baadaye."
   }
 }

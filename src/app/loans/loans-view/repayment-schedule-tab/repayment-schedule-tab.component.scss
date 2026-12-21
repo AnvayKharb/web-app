@@ -84,3 +84,21 @@ div.container {
   overflow: auto;
   max-width: 100%;
 }
+
+.vat-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .vat-warning {
+    color: var(--mat-sys-error, #b00020);
+  }
+
+  .vat-legend {
+    opacity: 0.75;
+  }
+}
+
+.vat-group {
+  border-bottom: 1px solid currentcolor;
+}

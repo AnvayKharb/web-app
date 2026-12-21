@@ -151,6 +151,9 @@
 
   window['env']['enableNpaAccounting'] = false;
 
+  // Mexican VAT (IVA) breakdown from the MX IVA plugin in loan schedules and transactions
+  window['env']['enableMxIva'] = false;
+
   // Password Configuration
   window['env']['minPasswordLength'] = 8;
 

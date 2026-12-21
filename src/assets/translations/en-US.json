@@ -14061,5 +14061,26 @@
       "INTEREST_VAT": "Interest VAT",
       "FEE_VAT": "Fee VAT"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "VAT breakdown",
+    "exportExcel": "Export to Excel",
+    "loading": "Loading VAT breakdown…",
+    "projected": "Projected amounts: the loan has not been disbursed.",
+    "partial": "Some VAT details are unavailable.",
+    "legend": "… Unavailable · — Not applicable",
+    "exempt": "This loan product is VAT exempt.",
+    "notConfigured": "VAT is not configured for this loan product.",
+    "forbidden": "You do not have permission to view the VAT breakdown.",
+    "stale": "The VAT breakdown does not match the amounts shown. Reload the loan to see it.",
+    "unavailableService": "The VAT breakdown is not available. Native amounts are shown.",
+    "vat": "VAT",
+    "ordinaryInterest": "Ordinary Interest",
+    "lateInterest": "Late Interest",
+    "otherPenalties": "Other Penalties",
+    "unavailable": "Unavailable",
+    "notApplicable": "Not applicable",
+    "agreedCalendar": "Agreed calendar (contractual)",
+    "agreedCalendarNote": "Amounts as agreed in the contract. They are not recalculated and may differ from the schedule above by rounding or later changes."
   }
 }

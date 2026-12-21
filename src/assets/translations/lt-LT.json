@@ -13924,5 +13924,26 @@
       "INTEREST_VAT": "Palūkanų PVM",
       "FEE_VAT": "Mokesčio PVM"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "PVM išskaidymas",
+    "exportExcel": "Eksportuoti į Excel",
+    "loading": "Įkeliamas PVM išskaidymas…",
+    "projected": "Numatomos sumos: paskola dar neišmokėta.",
+    "partial": "Kai kurie PVM duomenys nepasiekiami.",
+    "legend": "… Nepasiekiama · — Netaikoma",
+    "exempt": "Šiam paskolos produktui PVM netaikomas.",
+    "notConfigured": "Šiam paskolos produktui PVM nesukonfigūruotas.",
+    "forbidden": "Neturite leidimo peržiūrėti PVM išskaidymo.",
+    "stale": "PVM išskaidymas nesutampa su rodomomis sumomis. Iš naujo įkelkite paskolą.",
+    "unavailableService": "PVM išskaidymas nepasiekiamas. Rodomos pradinės sumos.",
+    "vat": "PVM",
+    "ordinaryInterest": "Įprastinės palūkanos",
+    "lateInterest": "Delspinigiai",
+    "otherPenalties": "Kitos baudos",
+    "unavailable": "Nepasiekiama",
+    "notApplicable": "Netaikoma",
+    "agreedCalendar": "Sutartas grafikas (sutartinis)",
+    "agreedCalendarNote": "Sutartyje sutartos sumos. Jos neperskaičiuojamos ir dėl apvalinimo ar vėlesnių pakeitimų gali skirtis nuo aukščiau pateikto grafiko."
   }
 }

@@ -13926,5 +13926,26 @@
       "INTEREST_VAT": "DPH z úroků",
       "FEE_VAT": "DPH z poplatku"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "Rozpis DPH",
+    "exportExcel": "Exportovat do Excelu",
+    "loading": "Načítání rozpisu DPH…",
+    "projected": "Předpokládané částky: úvěr dosud nebyl vyplacen.",
+    "partial": "Některé údaje o DPH nejsou k dispozici.",
+    "legend": "… Nedostupné · — Nepoužije se",
+    "exempt": "Tento úvěrový produkt je osvobozen od DPH.",
+    "notConfigured": "Pro tento úvěrový produkt není DPH nastavena.",
+    "forbidden": "Nemáte oprávnění zobrazit rozpis DPH.",
+    "stale": "Rozpis DPH neodpovídá zobrazeným částkám. Načtěte úvěr znovu.",
+    "unavailableService": "Rozpis DPH není k dispozici. Zobrazují se původní částky.",
+    "vat": "DPH",
+    "ordinaryInterest": "Řádný úrok",
+    "lateInterest": "Úrok z prodlení",
+    "otherPenalties": "Ostatní sankce",
+    "unavailable": "Nedostupné",
+    "notApplicable": "Nepoužije se",
+    "agreedCalendar": "Sjednaný splátkový kalendář (smluvní)",
+    "agreedCalendarNote": "Částky podle smlouvy. Nepřepočítávají se a mohou se od výše uvedeného plánu lišit zaokrouhlením nebo pozdějšími změnami."
   }
 }

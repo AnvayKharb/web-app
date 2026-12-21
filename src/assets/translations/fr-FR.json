@@ -13924,5 +13924,26 @@
       "INTEREST_VAT": "TVA sur les intérêts",
       "FEE_VAT": "TVA sur les frais"
     }
+  },
+  "mxIva": {
+    "showBreakdown": "Ventilation de la TVA",
+    "exportExcel": "Exporter vers Excel",
+    "loading": "Chargement de la ventilation de la TVA…",
+    "projected": "Montants prévisionnels : le prêt n'a pas été décaissé.",
+    "partial": "Certains détails de TVA ne sont pas disponibles.",
+    "legend": "… Non disponible · — Sans objet",
+    "exempt": "Ce produit de prêt est exonéré de TVA.",
+    "notConfigured": "La TVA n'est pas configurée pour ce produit de prêt.",
+    "forbidden": "Vous n'avez pas l'autorisation de consulter la ventilation de la TVA.",
+    "stale": "La ventilation de la TVA ne correspond pas aux montants affichés. Rechargez le prêt pour la voir.",
+    "unavailableService": "La ventilation de la TVA n'est pas disponible. Les montants d'origine sont affichés.",
+    "vat": "TVA",
+    "ordinaryInterest": "Intérêts ordinaires",
+    "lateInterest": "Intérêts de retard",
+    "otherPenalties": "Autres pénalités",
+    "unavailable": "Non disponible",
+    "notApplicable": "Sans objet",
+    "agreedCalendar": "Échéancier convenu (contractuel)",
+    "agreedCalendarNote": "Montants convenus au contrat. Ils ne sont pas recalculés et peuvent différer de l'échéancier ci-dessus par arrondi ou modifications ultérieures."
   }
 }
