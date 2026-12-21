@@ -13944,6 +13944,7 @@
     "unavailable": "Indisponível",
     "notApplicable": "Não aplicável",
     "agreedCalendar": "Calendário acordado (contratual)",
-    "agreedCalendarNote": "Montantes acordados no contrato. Não são recalculados e podem diferir do plano acima por arredondamento ou alterações posteriores."
+    "agreedCalendarNote": "Montantes acordados no contrato. Não são recalculados e podem diferir do plano acima por arredondamento ou alterações posteriores.",
+    "accountingMismatch": "O IVA lançado na contabilidade difere do IVA imputado em {{count}} transação(ões)."
   }
 }

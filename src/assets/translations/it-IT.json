@@ -13944,6 +13944,7 @@
     "unavailable": "Non disponibile",
     "notApplicable": "Non applicabile",
     "agreedCalendar": "Piano concordato (contrattuale)",
-    "agreedCalendarNote": "Importi concordati nel contratto. Non vengono ricalcolati e possono differire dal piano sopra per arrotondamenti o modifiche successive."
+    "agreedCalendarNote": "Importi concordati nel contratto. Non vengono ricalcolati e possono differire dal piano sopra per arrotondamenti o modifiche successive.",
+    "accountingMismatch": "L'IVA registrata in contabilità differisce dall'IVA ripartita in {{count}} transazione/i."
   }
 }

@@ -13944,6 +13944,7 @@
     "unavailable": "Nav pieejams",
     "notApplicable": "Nav piemērojams",
     "agreedCalendar": "Saskaņotais grafiks (līgumā)",
-    "agreedCalendarNote": "Līgumā saskaņotās summas. Tās netiek pārrēķinātas un noapaļošanas vai vēlāku izmaiņu dēļ var atšķirties no iepriekš redzamā grafika."
+    "agreedCalendarNote": "Līgumā saskaņotās summas. Tās netiek pārrēķinātas un noapaļošanas vai vēlāku izmaiņu dēļ var atšķirties no iepriekš redzamā grafika.",
+    "accountingMismatch": "{{count}} darījumos grāmatvedībā iegrāmatotais PVN atšķiras no sadalītā PVN."
   }
 }

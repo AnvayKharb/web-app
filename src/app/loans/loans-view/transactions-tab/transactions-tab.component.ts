@@ -11,6 +11,7 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
+  LOCALE_ID,
   OnInit,
   ViewChild,
   inject
@@ -81,6 +82,68 @@ import {
 } from '../loan-transaction-reversal.helper';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AccountTransfersService } from 'app/account-transfers/account-transfers.service';
+import { MatTooltip } from '@angular/material/tooltip';
+import { MxIvaService } from 'app/loans/mx-iva/mx-iva.service';
+import { MxIvaBreakdown, MxIvaTransaction, MxIvaViewState } from 'app/loans/mx-iva/mx-iva.model';
+import {
+  MX_IVA_LABELS,
+  MX_IVA_UNAVAILABLE,
+  MxIvaCell,
+  amountCell,
+  plainCell,
+  sameAmount,
+  vatCell
+} from 'app/loans/mx-iva/mx-iva-amount';
+import { MxIvaAmountPipe } from 'app/loans/mx-iva/mx-iva-amount.pipe';
+import { MxIvaSheetCell, MxIvaSheetRow, exportRowsToExcel } from 'app/loans/mx-iva/mx-iva-table-export';
+
+/** VAT breakdown of one loan transaction, in the order of {@link TRANSACTION_VAT_COLUMNS}. */
+export interface TransactionVatCells {
+  interest: MxIvaCell;
+  interestVat: MxIvaCell;
+  fees: MxIvaCell;
+  feesVat: MxIvaCell;
+  lateInterest: MxIvaCell;
+  lateInterestVat: MxIvaCell;
+  otherPenalties: MxIvaCell;
+}
+
+/** Columns that take the place of the native interest, fees and penalties in the VAT view. */
+export const TRANSACTION_VAT_COLUMNS = [
+  'ivaInterest',
+  'ivaInterestVat',
+  'ivaFees',
+  'ivaFeesVat',
+  'ivaLateInterest',
+  'ivaLateInterestVat',
+  'ivaOtherPenalties'
+];
+
+/**
+ * Transaction types the plugin leaves out of the breakdown: accrual (10), accrual activity (32) and
+ * accrual adjustment (34). They move no money, so no VAT is collected on them.
+ */
+const VAT_EXCLUDED_TRANSACTION_TYPES = new Set([
+  10,
+  32,
+  34
+]);
+
+/** Shown for transactions the plugin does not break down (accruals). */
+const UNAVAILABLE_CELL: MxIvaCell = {
+  value: null,
+  marker: MX_IVA_UNAVAILABLE,
+  tooltip: MX_IVA_LABELS.unavailable
+};
+const UNAVAILABLE_CELLS: TransactionVatCells = {
+  interest: UNAVAILABLE_CELL,
+  interestVat: UNAVAILABLE_CELL,
+  fees: UNAVAILABLE_CELL,
+  feesVat: UNAVAILABLE_CELL,
+  lateInterest: UNAVAILABLE_CELL,
+  lateInterestVat: UNAVAILABLE_CELL,
+  otherPenalties: UNAVAILABLE_CELL
+};
 
 @Component({
   selector: 'mifosx-transactions-tab',
@@ -109,7 +172,9 @@ import { AccountTransfersService } from 'app/account-transfers/account-transfers
     MatRow,
     MatPaginator,
     DateFormatPipe,
-    FormatNumberPipe
+    FormatNumberPipe,
+    MatTooltip,
+    MxIvaAmountPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -122,6 +187,8 @@ export class TransactionsTabComponent extends LoanProductBaseComponent implement
   private settingsService = inject(SettingsService);
   private alertService = inject(AlertService);
   private accountTransfersService = inject(AccountTransfersService);
+  private mxIvaService = inject(MxIvaService);
+  private locale = inject(LOCALE_ID);
   private destroyRef = inject(DestroyRef);
   private cdr = inject(ChangeDetectorRef);
 
@@ -137,6 +204,25 @@ export class TransactionsTabComponent extends LoanProductBaseComponent implement
   displayedColumns: string[] = [];
   groupHeaderColumns: string[] = [];
   breakdownColspan = 0;
+
+  /** VAT breakdown from the MX IVA plugin (`enableMxIva`); `idle` keeps the native view unchanged. */
+  vatState: MxIvaViewState = 'idle';
+  vatBreakdown: MxIvaBreakdown | null = null;
+  /** The user can switch back to the native columns while the breakdown is shown. */
+  showVatBreakdown = true;
+  vatCells = new Map<number, TransactionVatCells>();
+  vatFractionDigits = 2;
+  /** Transactions whose VAT posted to accounting differs from the VAT allocated, or was not posted. */
+  vatAccountingIssues = 0;
+  /** Sub-header of the VAT view: columns before, the three VAT groups, other penalties and columns after. */
+  readonly vatGroupColumns = [
+    'vat-lead',
+    'vat-interest',
+    'vat-fees',
+    'vat-late-interest',
+    'vat-other',
+    'vat-tail'
+  ];
 
   dataSource: MatTableDataSource<any>;
   totalTransactions = 0;
@@ -224,6 +310,7 @@ export class TransactionsTabComponent extends LoanProductBaseComponent implement
     this.hideAccrualsParam = new FormControl<boolean>(true, { nonNullable: true });
     this.hideReversedParam = new FormControl<boolean>(false, { nonNullable: true });
     this.setLoanTransactions();
+    this.loadVatBreakdown();
     if (this.loanProductService.isWorkingCapital) {
       this.paginator.length = this.totalTransactions;
       this.paginator.page.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((event) => {
@@ -1280,5 +1367,209 @@ export class TransactionsTabComponent extends LoanProductBaseComponent implement
 
   get productTypePrefix(): string {
     return this.loanProductService.isLoanProduct ? 'L' : 'WC';
+  }
+
+  get vatView(): boolean {
+    return this.vatState === 'ready' && this.showVatBreakdown;
+  }
+
+  /** Columns of the table: the VAT columns replace the native interest, fees and penalties in the VAT view. */
+  get tableColumns(): string[] {
+    if (!this.vatView) {
+      return this.displayedColumns;
+    }
+    const columns = this.displayedColumns.filter(
+      (column) => column !== 'interest' && column !== 'fee' && column !== 'penalties'
+    );
+    columns.splice(columns.indexOf('principal') + 1, 0, ...TRANSACTION_VAT_COLUMNS);
+    return columns;
+  }
+
+  /** Columns under "Amount Breakdown": amount and principal, then interest, fees and penalties or their VAT view. */
+  get breakdownSpan(): number {
+    return this.vatView ? this.breakdownColspan - 3 + TRANSACTION_VAT_COLUMNS.length : this.breakdownColspan;
+  }
+
+  /** Columns before the VAT groups (row to principal) and after them (loan balance and actions). */
+  get vatLeadSpan(): number {
+    return this.tableColumns.indexOf(TRANSACTION_VAT_COLUMNS[0]);
+  }
+
+  get vatTailSpan(): number {
+    return this.tableColumns.length - this.vatLeadSpan - TRANSACTION_VAT_COLUMNS.length;
+  }
+
+  toggleVatBreakdown(show: boolean): void {
+    this.showVatBreakdown = show;
+    this.cdr.markForCheck();
+  }
+
+  vatCellsFor(transaction: LoanTransaction): TransactionVatCells {
+    return this.vatCells.get(transaction.id) ?? UNAVAILABLE_CELLS;
+  }
+
+  /** Exports the transactions listed (all pages, current filters and order) with their VAT breakdown. */
+  async exportVatToExcel(): Promise<void> {
+    const t = (key: string) => this.translateService.instant(key);
+    const text = (value: string | number | null, span = 1): MxIvaSheetCell => ({ value, colSpan: span });
+    const amount = (value: string | number | null | undefined): MxIvaSheetCell => ({
+      value: value ?? null,
+      amount: value != null
+    });
+    const vat = (cell: MxIvaCell): MxIvaSheetCell =>
+      cell.value != null ? { value: cell.value, amount: true } : { value: cell.marker };
+    const header: MxIvaSheetRow[] = [
+      {
+        bold: true,
+        cells: [
+          text(null, 5),
+          text(t('labels.inputs.Amount Breakdown'), 2 + TRANSACTION_VAT_COLUMNS.length),
+          text(null)
+        ]
+      },
+      {
+        bold: true,
+        cells: [
+          text(null, 7),
+          text(t('mxIva.ordinaryInterest'), 2),
+          text(t('labels.inputs.Fees'), 2),
+          text(t('mxIva.lateInterest'), 2),
+          text(null, 2)
+        ]
+      },
+      {
+        bold: true,
+        cells: [
+          'Id',
+          'External Id',
+          'Date',
+          'Transaction Type',
+          'Reversed',
+          'Amount',
+          'Principal',
+          'Interest'
+        ]
+          .map((label) => text(t(`labels.inputs.${label}`)))
+          .concat([
+            text(t('mxIva.vat')),
+            text(t('labels.inputs.Fees')),
+            text(t('mxIva.vat')),
+            text(t('labels.inputs.Interest')),
+            text(t('mxIva.vat')),
+            text(t('mxIva.otherPenalties')),
+            text(t('labels.inputs.Loan Balance'))
+          ])
+      }
+    ];
+    const listed: LoanTransaction[] = this.dataSource.sortData(this.dataSource.filteredData.slice(), this.sort);
+    const body: MxIvaSheetRow[] = listed.map((transaction: any) => {
+      const cells = this.vatCellsFor(transaction);
+      return {
+        cells: [
+          text(transaction.id),
+          text(transaction.externalId ?? null),
+          text(transaction.date ? this.dateUtils.formatDate(transaction.date, this.settingsService.dateFormat) : null),
+          text(transaction.type?.value ?? null),
+          text(transaction.manuallyReversed || transaction.reversed ? t('labels.inputs.Reversed') : null),
+          amount(transaction.amount),
+          amount(transaction.principalPortion),
+          vat(cells.interest),
+          vat(cells.interestVat),
+          vat(cells.fees),
+          vat(cells.feesVat),
+          vat(cells.lateInterest),
+          vat(cells.lateInterestVat),
+          vat(cells.otherPenalties),
+          amount(transaction.outstandingLoanBalance)
+        ]
+      };
+    });
+    const businessDate = this.dateUtils.formatDate(this.settingsService.businessDate, 'yyyy-MM-dd');
+    await exportRowsToExcel(
+      [
+        ...header,
+        ...body
+      ],
+      t('labels.inputs.Transactions'),
+      `transactions-${this.loanId}-${businessDate}.xlsx`,
+      `${t('labels.inputs.Transactions')} ${this.loanDetailsData?.accountNo ?? this.loanId}`,
+      this.vatFractionDigits
+    );
+  }
+
+  private loadVatBreakdown(): void {
+    if (!this.loanProductService.isLoanProduct || !this.loanId || !this.mxIvaService.enabled) {
+      return;
+    }
+    const transactions = this.transactionsData;
+    this.vatState = 'loading';
+    this.mxIvaService
+      .getBreakdown(Number(this.loanId), ['transactions'])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (transactions !== this.transactionsData) {
+          return;
+        }
+        this.vatBreakdown = result.breakdown ?? null;
+        this.vatState = result.state === 'ready' ? this.applyVatBreakdown(result.breakdown) : result.state;
+        this.cdr.markForCheck();
+      });
+  }
+
+  /**
+   * Builds the VAT cells when the breakdown was taken from the same transactions as the ones listed.
+   * The native transactions and the breakdown are separate reads, so any difference (a transaction
+   * made or reversed in between) marks the breakdown as stale instead of mixing two snapshots.
+   */
+  private applyVatBreakdown(breakdown: MxIvaBreakdown): MxIvaViewState {
+    const digits = breakdown.currencyDigits ?? 2;
+    const native = new Map<number, any>(
+      (this.transactionsData ?? []).map((transaction: any) => [
+        Number(transaction.id),
+        transaction
+      ])
+    );
+    const rows = breakdown.transactions ?? [];
+    const consistent = rows.every((row: MxIvaTransaction) => {
+      const transaction = native.get(row.id);
+      return (
+        !!transaction &&
+        !!row.nativeAmounts &&
+        row.reversed === !!(transaction.manuallyReversed || transaction.reversed) &&
+        sameAmount(row.amount, transaction.amount, digits) &&
+        sameAmount(row.nativeAmounts.principalPortion, transaction.principalPortion ?? 0, digits) &&
+        sameAmount(row.nativeAmounts.interestPortion, transaction.interestPortion ?? 0, digits) &&
+        sameAmount(row.nativeAmounts.feeChargesPortion, transaction.feeChargesPortion ?? 0, digits) &&
+        sameAmount(row.nativeAmounts.penaltyChargesPortion, transaction.penaltyChargesPortion ?? 0, digits)
+      );
+    });
+    const covered = new Set(rows.map((row) => row.id));
+    // Only accruals are left out of the breakdown; any other transaction missing is a newer one.
+    const complete = [...native.values()].every(
+      (transaction) =>
+        covered.has(Number(transaction.id)) || VAT_EXCLUDED_TRANSACTION_TYPES.has(Number(transaction.type?.id))
+    );
+    if (!consistent || !complete) {
+      return 'stale';
+    }
+    this.vatFractionDigits = digits;
+    this.vatCells = new Map(
+      rows.map((row) => [
+        row.id,
+        {
+          interest: amountCell(row.ordinaryInterest),
+          interestVat: vatCell(row.ordinaryInterest),
+          fees: amountCell(row.fees),
+          feesVat: vatCell(row.fees),
+          lateInterest: amountCell(row.moratoryInterest),
+          lateInterestVat: vatCell(row.moratoryInterest),
+          otherPenalties: plainCell(row.otherPenalties)
+        }
+      ])
+    );
+    this.vatAccountingIssues = rows.filter(
+      (row) => row.accounting?.status === 'MISMATCH' || row.accounting?.status === 'NOT_POSTED'
+    ).length;
+    return 'ready';
   }
 }

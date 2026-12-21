@@ -14083,6 +14083,7 @@
     "unavailable": "No disponible",
     "notApplicable": "No aplica",
     "agreedCalendar": "Calendario pactado (contractual)",
-    "agreedCalendarNote": "Importes según lo pactado en el contrato. No se recalculan y pueden diferir del calendario anterior por redondeo o cambios posteriores."
+    "agreedCalendarNote": "Importes según lo pactado en el contrato. No se recalculan y pueden diferir del calendario anterior por redondeo o cambios posteriores.",
+    "accountingMismatch": "El IVA registrado en contabilidad difiere del IVA asignado en {{count}} transacción(es)."
   }
 }

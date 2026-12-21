@@ -13946,6 +13946,7 @@
     "unavailable": "Nedostupné",
     "notApplicable": "Nepoužije se",
     "agreedCalendar": "Sjednaný splátkový kalendář (smluvní)",
-    "agreedCalendarNote": "Částky podle smlouvy. Nepřepočítávají se a mohou se od výše uvedeného plánu lišit zaokrouhlením nebo pozdějšími změnami."
+    "agreedCalendarNote": "Částky podle smlouvy. Nepřepočítávají se a mohou se od výše uvedeného plánu lišit zaokrouhlením nebo pozdějšími změnami.",
+    "accountingMismatch": "DPH zaúčtovaná v účetnictví se u {{count}} transakcí liší od přiřazené DPH."
   }
 }

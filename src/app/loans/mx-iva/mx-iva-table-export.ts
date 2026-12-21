@@ -9,6 +9,21 @@
 import { downloadBlob } from 'app/core/utils/file-download.utils';
 import { spreadsheetValue } from './mx-iva-amount';
 
+/** A cell of an exported sheet. */
+export interface MxIvaSheetCell {
+  /** Amounts as exact decimal strings (or native numbers); anything else as text. */
+  value: string | number | null;
+  /** The value is an amount: written as a number in the money format when Excel keeps every digit. */
+  amount?: boolean;
+  colSpan?: number;
+  rowSpan?: number;
+}
+
+export interface MxIvaSheetRow {
+  cells: MxIvaSheetCell[];
+  bold?: boolean;
+}
+
 /**
  * Exports a rendered table (grouped headers, body and footer) to an Excel workbook. Amount cells
  * carry their exact decimal in `data-value`; it is written as a number when Excel can keep every
@@ -16,6 +31,43 @@ import { spreadsheetValue } from './mx-iva-amount';
  */
 export async function exportTableToExcel(
   table: HTMLTableElement,
+  sheetName: string,
+  fileName: string,
+  title: string,
+  fractionDigits: number
+): Promise<void> {
+  const rows: MxIvaSheetRow[] = [];
+  const sections = [
+    { section: table.tHead, bold: true },
+    { section: table.tBodies[0] ?? null, bold: false },
+    { section: table.tFoot, bold: true }
+  ];
+  for (const { section, bold } of sections) {
+    for (const row of Array.from(section?.rows ?? [])) {
+      rows.push({
+        bold,
+        cells: Array.from(row.cells).map((element) => {
+          const raw = element.dataset['value'];
+          const amount = raw != null && raw !== '';
+          return {
+            value: amount ? raw : element.textContent?.trim() || null,
+            amount,
+            colSpan: element.colSpan,
+            rowSpan: element.rowSpan
+          };
+        })
+      });
+    }
+  }
+  await exportRowsToExcel(rows, sheetName, fileName, title, fractionDigits);
+}
+
+/**
+ * Exports rows to an Excel workbook, for data that is not rendered all at once (a paginated table).
+ * Spans become merged cells.
+ */
+export async function exportRowsToExcel(
+  rows: MxIvaSheetRow[],
   sheetName: string,
   fileName: string,
   title: string,
@@ -30,42 +82,34 @@ export async function exportTableToExcel(
   const occupied = new Map<number, Set<number>>();
   const taken = (row: number) => occupied.get(row) ?? occupied.set(row, new Set()).get(row);
   let rowNumber = 2;
-  const sections = [
-    { section: table.tHead, bold: true },
-    { section: table.tBodies[0] ?? null, bold: false },
-    { section: table.tFoot, bold: true }
-  ];
-  for (const { section, bold } of sections) {
-    for (const row of Array.from(section?.rows ?? [])) {
-      let column = 1;
-      for (const element of Array.from(row.cells)) {
-        while (taken(rowNumber).has(column)) {
-          column++;
-        }
-        const colSpan = Math.max(1, element.colSpan || 1);
-        const rowSpan = Math.max(1, element.rowSpan || 1);
-        const raw = element.dataset['value'];
-        const value = raw != null && raw !== '' ? spreadsheetValue(raw) : element.textContent?.trim() || null;
-        const target = sheet.getCell(rowNumber, column);
-        target.value = value;
-        if (typeof value === 'number') {
-          target.numFmt = moneyFormat;
-        }
-        if (bold) {
-          target.font = { bold: true };
-        }
-        if (colSpan > 1 || rowSpan > 1) {
-          sheet.mergeCells(rowNumber, column, rowNumber + rowSpan - 1, column + colSpan - 1);
-        }
-        for (let r = rowNumber; r < rowNumber + rowSpan; r++) {
-          for (let c = column; c < column + colSpan; c++) {
-            taken(r).add(c);
-          }
-        }
-        column += colSpan;
+  for (const row of rows) {
+    let column = 1;
+    for (const cell of row.cells) {
+      while (taken(rowNumber).has(column)) {
+        column++;
       }
-      rowNumber++;
+      const colSpan = Math.max(1, cell.colSpan || 1);
+      const rowSpan = Math.max(1, cell.rowSpan || 1);
+      const value = cell.amount && typeof cell.value === 'string' ? spreadsheetValue(cell.value) : cell.value;
+      const target = sheet.getCell(rowNumber, column);
+      target.value = value;
+      if (cell.amount && typeof value === 'number') {
+        target.numFmt = moneyFormat;
+      }
+      if (row.bold) {
+        target.font = { bold: true };
+      }
+      if (colSpan > 1 || rowSpan > 1) {
+        sheet.mergeCells(rowNumber, column, rowNumber + rowSpan - 1, column + colSpan - 1);
+      }
+      for (let r = rowNumber; r < rowNumber + rowSpan; r++) {
+        for (let c = column; c < column + colSpan; c++) {
+          taken(r).add(c);
+        }
+      }
+      column += colSpan;
     }
+    rowNumber++;
   }
   sheet.columns.forEach((column) => (column.width = 16));
   const buffer = await workbook.xlsx.writeBuffer();

@@ -13944,6 +13944,7 @@
     "unavailable": "Nepasiekiama",
     "notApplicable": "Netaikoma",
     "agreedCalendar": "Sutartas grafikas (sutartinis)",
-    "agreedCalendarNote": "Sutartyje sutartos sumos. Jos neperskaičiuojamos ir dėl apvalinimo ar vėlesnių pakeitimų gali skirtis nuo aukščiau pateikto grafiko."
+    "agreedCalendarNote": "Sutartyje sutartos sumos. Jos neperskaičiuojamos ir dėl apvalinimo ar vėlesnių pakeitimų gali skirtis nuo aukščiau pateikto grafiko.",
+    "accountingMismatch": "{{count}} operacijose apskaitoje užregistruotas PVM skiriasi nuo paskirstyto PVM."
   }
 }

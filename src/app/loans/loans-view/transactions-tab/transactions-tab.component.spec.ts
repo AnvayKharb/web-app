@@ -21,7 +21,15 @@ import { LoansService } from 'app/loans/loans.service';
 import { LoanTransaction } from 'app/products/loan-products/models/loan-account.model';
 import { LoanProductService } from 'app/products/loan-products/services/loan-product.service';
 import { SettingsService } from 'app/settings/settings.service';
-import { TransactionsTabComponent } from './transactions-tab.component';
+import { MxIvaResult, MxIvaService } from 'app/loans/mx-iva/mx-iva.service';
+import { MxIvaAmounts, MxIvaBreakdown, MxIvaTransaction } from 'app/loans/mx-iva/mx-iva.model';
+import { MX_IVA_NOT_APPLICABLE, MX_IVA_UNAVAILABLE } from 'app/loans/mx-iva/mx-iva-amount';
+import { exportRowsToExcel } from 'app/loans/mx-iva/mx-iva-table-export';
+import { TRANSACTION_VAT_COLUMNS, TransactionsTabComponent } from './transactions-tab.component';
+
+jest.mock('app/loans/mx-iva/mx-iva-table-export', () => ({
+  exportRowsToExcel: jest.fn().mockResolvedValue(undefined)
+}));
 
 describe('TransactionsTabComponent', () => {
   let loansServiceStub: any;
@@ -29,6 +37,7 @@ describe('TransactionsTabComponent', () => {
   let dialogStub: any;
   let routerStub: any;
   let dialogResult: any;
+  let mxIvaServiceStub: any;
 
   /**
    * Builds a transaction row with only the fields the row actions read.
@@ -91,6 +100,7 @@ describe('TransactionsTabComponent', () => {
         { provide: MatDialog, useValue: dialogStub },
         { provide: TranslateService, useValue: { instant: (key: string) => key } },
         { provide: AlertService, useValue: { alert: jest.fn() } },
+        { provide: MxIvaService, useValue: mxIvaServiceStub },
         {
           provide: LoanProductService,
           useValue: {
@@ -119,6 +129,7 @@ describe('TransactionsTabComponent', () => {
       executeLoansAccountTransactionsCommand: jest.fn().mockReturnValue(of({ resourceId: 77 }))
     };
     accountTransfersServiceStub = { undoAccountTransfer: jest.fn().mockReturnValue(of({ resourceId: 9 })) };
+    mxIvaServiceStub = { enabled: false, getBreakdown: jest.fn() };
     dialogStub = { open: jest.fn().mockReturnValue({ afterClosed: () => of(dialogResult) }) };
     routerStub = {
       url: '/clients/1/loans-accounts/1/transactions',
@@ -743,6 +754,312 @@ describe('TransactionsTabComponent', () => {
 
       expect(() => component.undoAccountTransfer(transaction(2, { transfer }), clickEvent())).not.toThrow();
       expect(routerStub.navigateByUrl).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('VAT breakdown (MX IVA plugin)', () => {
+    const native = (id: number, typeId: number, portions: Partial<Record<string, number>>, extra: any = {}) =>
+      transaction(typeId, {
+        id,
+        type: { id: typeId, code: 'loanTransactionType.any', value: typeId === 1 ? 'Disbursement' : 'Repayment' },
+        amount: 0,
+        principalPortion: 0,
+        interestPortion: 0,
+        feeChargesPortion: 0,
+        penaltyChargesPortion: 0,
+        outstandingLoanBalance: 0,
+        ...portions,
+        ...extra
+      });
+
+    /** Synthetic loan: disbursement, a repayment with interest VAT and late interest, a reversed repayment, an accrual. */
+    const nativeTransactions = () => [
+      native(1, 1, { amount: 1000, principalPortion: 0, outstandingLoanBalance: 1000 }),
+      native(2, 2, {
+        amount: 1200.4,
+        principalPortion: 1000,
+        interestPortion: 100,
+        feeChargesPortion: 24.4,
+        penaltyChargesPortion: 76,
+        outstandingLoanBalance: 0
+      }),
+      native(3, 2, { amount: 50, principalPortion: 50, outstandingLoanBalance: 950 }, { manuallyReversed: true }),
+      native(4, 10, { amount: 3.2, interestPortion: 3.2 }, { type: { id: 10, accrual: true, value: 'Accrual' } })
+    ];
+
+    const amounts = (amount: string | null, vat: string | null): MxIvaAmounts => ({
+      amount,
+      amountStatus: amount == null ? 'NOT_APPLICABLE' : 'AVAILABLE',
+      vat,
+      vatStatus: vat == null ? 'NOT_APPLICABLE' : 'AVAILABLE',
+      vatRate: vat == null ? null : '16',
+      basis: 'TRANSACTION_ALLOCATION'
+    });
+
+    const row = (id: number, typeId: number, nativeAmounts: string[], parts: Partial<MxIvaTransaction> = {}) =>
+      ({
+        id,
+        externalId: null,
+        type: { id: typeId, code: null },
+        date: '2026-06-01',
+        amount: nativeAmounts[0],
+        reversed: false,
+        reversedOnDate: null,
+        manuallyReversed: false,
+        principal: nativeAmounts[1],
+        ordinaryInterest: amounts('0.00', '0.00'),
+        fees: amounts('0.00', '0.00'),
+        moratoryInterest: amounts('0.00', '0.00'),
+        otherPenalties: { amount: '0.00', status: 'AVAILABLE' },
+        overpayment: '0.00',
+        outstandingLoanBalance: null,
+        nativeAmounts: {
+          principalPortion: nativeAmounts[1],
+          interestPortion: nativeAmounts[2],
+          feeChargesPortion: nativeAmounts[3],
+          penaltyChargesPortion: nativeAmounts[4]
+        },
+        allocation: { status: 'RECONCILED', discardedChargeLines: 0 },
+        accounting: {
+          status: 'MATCHED',
+          accountingRelevantVat: null,
+          postedVat: null,
+          postedReference: null,
+          reversalReference: null
+        },
+        ...parts
+      }) as MxIvaTransaction;
+
+    const breakdown = (transactions?: MxIvaTransaction[]): MxIvaBreakdown => ({
+      loanId: 1,
+      configured: true,
+      taxable: true,
+      taxState: 'TAXABLE',
+      taxRate: '16',
+      currencyCode: 'MXN',
+      currencyDigits: 2,
+      businessDate: '2026-06-10',
+      scheduleBasis: 'SCHEDULED',
+      dataAvailability: 'COMPLETE',
+      notices: [],
+      transactions: transactions ?? [
+        row(
+          1,
+          1,
+          [
+            '1000.00',
+            '0.00',
+            '0.00',
+            '0.00',
+            '0.00'
+          ],
+          { fees: amounts(null, null) }
+        ),
+        row(
+          2,
+          2,
+          [
+            '1200.40',
+            '1000.00',
+            '100.00',
+            '24.40',
+            '76.00'
+          ],
+          {
+            ordinaryInterest: amounts('100.00', '16.00'),
+            moratoryInterest: amounts('52.50', '8.40'),
+            otherPenalties: { amount: '23.50', status: 'AVAILABLE' }
+          }
+        ),
+        row(
+          3,
+          2,
+          [
+            '50.00',
+            '50.00',
+            '0.00',
+            '0.00',
+            '0.00'
+          ],
+          { reversed: true, manuallyReversed: true }
+        )
+      ]
+    });
+
+    function open(result: MxIvaResult | null, transactions = nativeTransactions(), enabled = true, wc = false) {
+      mxIvaServiceStub = { enabled, getBreakdown: jest.fn().mockReturnValue(of(result)) };
+      const component = createComponent(wc, undefined, undefined, { transactions });
+      component.paginator = TestBed.runInInjectionContext(() => new MatPaginator());
+      component.paginator.ngOnInit();
+      component.sort = new MatSort();
+      component.sort.ngOnInit();
+      component.ngOnInit();
+      return component;
+    }
+
+    it('keeps the native columns and calls nothing when the feature is off', () => {
+      const component = open({ state: 'ready', breakdown: breakdown() }, undefined, false);
+      expect(mxIvaServiceStub.getBreakdown).not.toHaveBeenCalled();
+      expect(component.vatState).toBe('idle');
+      expect(component.tableColumns).toBe(component.displayedColumns);
+      expect(component.breakdownSpan).toBe(5);
+    });
+
+    it('does not request a breakdown for Working Capital loans', () => {
+      const component = open({ state: 'ready', breakdown: breakdown() }, undefined, true, true);
+      expect(mxIvaServiceStub.getBreakdown).not.toHaveBeenCalled();
+      expect(component.vatState).toBe('idle');
+    });
+
+    it('shows the VAT columns in place of interest, fees and penalties under Amount Breakdown', () => {
+      const component = open({ state: 'ready', breakdown: breakdown() });
+      expect(mxIvaServiceStub.getBreakdown).toHaveBeenCalledWith(1, ['transactions']);
+      expect(component.vatState).toBe('ready');
+      expect(component.tableColumns).toEqual([
+        'row',
+        'id',
+        'externalId',
+        'date',
+        'transactionType',
+        'amount',
+        'principal',
+        ...TRANSACTION_VAT_COLUMNS,
+        'loanBalance',
+        'actions'
+      ]);
+      expect(component.breakdownSpan).toBe(9);
+      expect(component.vatLeadSpan + 2 + 2 + 2 + 1 + component.vatTailSpan).toBe(component.tableColumns.length);
+      expect(component.vatTailSpan).toBe(2);
+    });
+
+    it('maps the plugin amounts exactly and marks what does not apply or is unknown', () => {
+      const component = open({ state: 'ready', breakdown: breakdown() });
+      const [
+        disbursement,
+        repayment,
+        ,
+        accrual
+      ] = component.transactionsData;
+      const cells = component.vatCellsFor(repayment);
+      expect(cells.interest.value).toBe('100.00');
+      expect(cells.interestVat.value).toBe('16.00');
+      expect(cells.lateInterest.value).toBe('52.50');
+      expect(cells.lateInterestVat.value).toBe('8.40');
+      expect(cells.otherPenalties.value).toBe('23.50');
+      expect(component.vatCellsFor(disbursement).fees.marker).toBe(MX_IVA_NOT_APPLICABLE);
+      // Accruals are not broken down: unknown, never zero.
+      expect(component.vatCellsFor(accrual).interestVat).toEqual(
+        expect.objectContaining({ value: null, marker: MX_IVA_UNAVAILABLE })
+      );
+    });
+
+    it.each([
+      [
+        'a native portion differs',
+        (rows: MxIvaTransaction[]) => (rows[1].nativeAmounts.interestPortion = '99.00')
+      ],
+      [
+        'a transaction was reversed in between',
+        (rows: MxIvaTransaction[]) => (rows[2].reversed = false)
+      ],
+      [
+        'the breakdown has a transaction not listed',
+        (rows: MxIvaTransaction[]) =>
+          rows.push(
+            row(9, 2, [
+              '5.00',
+              '5.00',
+              '0.00',
+              '0.00',
+              '0.00'
+            ])
+          )
+      ],
+      [
+        'a listed repayment is missing from the breakdown',
+        (rows: MxIvaTransaction[]) => rows.splice(2, 1)
+      ]
+    ])('keeps the native columns when %s', (_case, change) => {
+      const result = breakdown();
+      change(result.transactions);
+      const component = open({ state: 'ready', breakdown: result });
+      expect(component.vatState).toBe('stale');
+      expect(component.tableColumns).toBe(component.displayedColumns);
+      expect(component.vatCells.size).toBe(0);
+    });
+
+    it('accepts accrual, accrual activity and accrual adjustment rows that the plugin leaves out', () => {
+      const transactions = [
+        ...nativeTransactions(),
+        native(5, 32, { amount: 1 }, { type: { id: 32, accrualActivity: true } }),
+        native(6, 34, { amount: 1 }, { type: { id: 34, accrualAdjustment: true } })
+      ];
+      const component = open({ state: 'ready', breakdown: breakdown() }, transactions);
+      expect(component.vatState).toBe('ready');
+    });
+
+    it.each([
+      'unavailable',
+      'forbidden',
+      'notApplicable'
+    ] as const)('keeps the native columns when the breakdown is %s', (state) => {
+      const component = open({ state });
+      expect(component.vatState).toBe(state);
+      expect(component.tableColumns).toBe(component.displayedColumns);
+    });
+
+    it('counts transactions whose posted VAT differs from the allocation', () => {
+      const result = breakdown();
+      result.transactions[1].accounting.status = 'MISMATCH';
+      result.transactions[2].accounting.status = 'REVERSED';
+      expect(open({ state: 'ready', breakdown: result }).vatAccountingIssues).toBe(1);
+    });
+
+    it('lets the user switch back to the native columns', () => {
+      const component = open({ state: 'ready', breakdown: breakdown() });
+      component.toggleVatBreakdown(false);
+      expect(component.vatView).toBe(false);
+      expect(component.tableColumns).toBe(component.displayedColumns);
+      expect(component.breakdownSpan).toBe(5);
+    });
+
+    it('exports every listed transaction with exact amounts, markers and grouped headers', async () => {
+      const component = open({ state: 'ready', breakdown: breakdown() });
+      (exportRowsToExcel as jest.Mock).mockClear();
+      await component.exportVatToExcel();
+      const [
+        rows,
+        sheet,
+        fileName
+      ] = (exportRowsToExcel as jest.Mock).mock.calls[0];
+      expect(sheet).toBe('labels.inputs.Transactions');
+      expect(fileName).toMatch(/^transactions-1-.*\.xlsx$/);
+      const width = (cells: { colSpan?: number }[]) => cells.reduce((sum, cell) => sum + (cell.colSpan ?? 1), 0);
+      expect(rows.slice(0, 3).map((r: { cells: { colSpan?: number }[] }) => width(r.cells))).toEqual([
+        15,
+        15,
+        15
+      ]);
+      const body = rows.slice(3);
+      // Accruals stay hidden as on screen; reversed rows are kept and flagged.
+      expect(body.map((r: { cells: { value: unknown }[] }) => r.cells[0].value)).toEqual([
+        1,
+        2,
+        3
+      ]);
+      const repayment = body[1].cells;
+      expect(repayment[5]).toEqual({ value: 1200.4, amount: true });
+      expect(repayment.slice(7, 14).map((cell: { value: unknown }) => cell.value)).toEqual([
+        '100.00',
+        '16.00',
+        '0.00',
+        '0.00',
+        '52.50',
+        '8.40',
+        '23.50'
+      ]);
+      expect(body[0].cells[9]).toEqual({ value: MX_IVA_NOT_APPLICABLE });
+      expect(body[2].cells[4].value).toBe('labels.inputs.Reversed');
     });
   });
 });

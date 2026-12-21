@@ -13944,6 +13944,7 @@
     "unavailable": "사용할 수 없음",
     "notApplicable": "해당 없음",
     "agreedCalendar": "약정 상환 일정 (계약)",
-    "agreedCalendarNote": "계약에서 약정한 금액입니다. 다시 계산되지 않으며 반올림이나 이후 변경으로 위 일정과 다를 수 있습니다."
+    "agreedCalendarNote": "계약에서 약정한 금액입니다. 다시 계산되지 않으며 반올림이나 이후 변경으로 위 일정과 다를 수 있습니다.",
+    "accountingMismatch": "{{count}}건의 거래에서 회계에 전기된 부가세가 배분된 부가세와 다릅니다."
   }
 }

@@ -13944,6 +13944,7 @@
     "unavailable": "Haipatikani",
     "notApplicable": "Haitumiki",
     "agreedCalendar": "Ratiba iliyokubaliwa (ya mkataba)",
-    "agreedCalendarNote": "Kiasi kama kilivyokubaliwa kwenye mkataba. Hakihesabiwi upya na kinaweza kutofautiana na ratiba iliyo juu kwa sababu ya kuzungushwa au mabadiliko ya baadaye."
+    "agreedCalendarNote": "Kiasi kama kilivyokubaliwa kwenye mkataba. Hakihesabiwi upya na kinaweza kutofautiana na ratiba iliyo juu kwa sababu ya kuzungushwa au mabadiliko ya baadaye.",
+    "accountingMismatch": "VAT iliyorekodiwa kwenye uhasibu inatofautiana na VAT iliyogawanywa katika miamala {{count}}."
   }
 }

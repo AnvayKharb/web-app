@@ -14081,6 +14081,7 @@
     "unavailable": "Unavailable",
     "notApplicable": "Not applicable",
     "agreedCalendar": "Agreed calendar (contractual)",
-    "agreedCalendarNote": "Amounts as agreed in the contract. They are not recalculated and may differ from the schedule above by rounding or later changes."
+    "agreedCalendarNote": "Amounts as agreed in the contract. They are not recalculated and may differ from the schedule above by rounding or later changes.",
+    "accountingMismatch": "VAT posted to accounting differs from the allocated VAT in {{count}} transaction(s)."
   }
 }

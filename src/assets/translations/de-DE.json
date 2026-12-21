@@ -13946,6 +13946,7 @@
     "unavailable": "Nicht verfügbar",
     "notApplicable": "Nicht zutreffend",
     "agreedCalendar": "Vereinbarter Tilgungsplan (vertraglich)",
-    "agreedCalendarNote": "Vertraglich vereinbarte Beträge. Sie werden nicht neu berechnet und können durch Rundung oder spätere Änderungen vom obigen Plan abweichen."
+    "agreedCalendarNote": "Vertraglich vereinbarte Beträge. Sie werden nicht neu berechnet und können durch Rundung oder spätere Änderungen vom obigen Plan abweichen.",
+    "accountingMismatch": "Die verbuchte MwSt. weicht bei {{count}} Transaktion(en) von der zugeordneten MwSt. ab."
   }
 }

@@ -27,6 +27,29 @@
   @include shared.btn-export;
 }
 
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── VAT breakdown (MX IVA plugin) ───────────────────────────── */
+.vat-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 20px;
+  color: var(--ch-text-2);
+
+  .vat-warning {
+    color: var(--mat-sys-error, #b00020);
+  }
+}
+
+.vat-group {
+  color: var(--ch-blue-700);
+  border-bottom: 1px solid var(--ch-blue-600);
+}
+
 /* ── Table wrapper ───────────────────────────────────────────── */
 .table-wrapper {
   overflow-x: auto;

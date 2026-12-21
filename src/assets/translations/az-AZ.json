@@ -13932,6 +13932,7 @@
     "unavailable": "Əlçatan deyil",
     "notApplicable": "Tətbiq edilmir",
     "agreedCalendar": "Razılaşdırılmış təqvim (müqavilə)",
-    "agreedCalendarNote": "Müqavilədə razılaşdırılmış məbləğlər. Yenidən hesablanmır və yuvarlaqlaşdırma və ya sonrakı dəyişikliklər səbəbindən yuxarıdakı cədvəldən fərqlənə bilər."
+    "agreedCalendarNote": "Müqavilədə razılaşdırılmış məbləğlər. Yenidən hesablanmır və yuvarlaqlaşdırma və ya sonrakı dəyişikliklər səbəbindən yuxarıdakı cədvəldən fərqlənə bilər.",
+    "accountingMismatch": "{{count}} əməliyyatda mühasibatlığa yazılan ƏDV bölüşdürülmüş ƏDV-dən fərqlənir."
   }
 }

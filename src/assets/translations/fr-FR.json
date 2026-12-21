@@ -13944,6 +13944,7 @@
     "unavailable": "Non disponible",
     "notApplicable": "Sans objet",
     "agreedCalendar": "Échéancier convenu (contractuel)",
-    "agreedCalendarNote": "Montants convenus au contrat. Ils ne sont pas recalculés et peuvent différer de l'échéancier ci-dessus par arrondi ou modifications ultérieures."
+    "agreedCalendarNote": "Montants convenus au contrat. Ils ne sont pas recalculés et peuvent différer de l'échéancier ci-dessus par arrondi ou modifications ultérieures.",
+    "accountingMismatch": "La TVA comptabilisée diffère de la TVA affectée pour {{count}} transaction(s)."
   }
 }
