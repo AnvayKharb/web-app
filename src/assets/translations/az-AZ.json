@@ -11836,7 +11836,8 @@
         "rateUnknown": "Dərc edilmiş dərəcənin mövcudluğunu yoxlamaq mümkün olmadı.",
         "noEffectiveRate": "Qüvvədə olan dərc edilmiş dərəcə yoxdur",
         "simulationUnavailable": "Simulyasiya xidməti əlçatan deyil.",
-        "simulationForbidden": "Simulyasiya icazəsi tələb olunur."
+        "simulationForbidden": "Simulyasiya icazəsi tələb olunur.",
+        "rateScheduled": "Təsdiqlənmiş dərəcə {{date}} tarixindən qüvvəyə minir."
       },
       "selectProductFirst": "Əvvəlcə uyğun məhsul seçin.",
       "amountLabel": "İnvestisiya məbləği ({{currency}})",
@@ -11965,6 +11966,12 @@
         "covered": "Qalıq təklif olunan məbləği əhatə edir, lakin maliyyələşdirmə uyğunluğu yoxlanılmayıb. Minimum qalıqlar, məhdudiyyətlər və gələcək bloklar qiymətləndirilmir.",
         "quoteOnly": "Bütün simulyasiyalar yalnız təklifdir. Maliyyələşdirmə uyğunluğu yoxlanılmır, vəsaitlər isə heç vaxt ehtiyata alınmır və silinmir."
       }
+    },
+    "availability": {
+      "unavailable": "Əlçatan olmayan məhsullar",
+      "noNativeProducts": "Hələ heç bir müddətli depozit məhsulu yoxdur. Hər investisiya məhsulu müddətli depozit məhsulu kimi başlayır.",
+      "manage": "İnvestisiya məhsullarını idarə et",
+      "askAdministrator": "Məhsul administratorundan investisiya siyasətini konfiqurasiya etməsini və dərəcəni dərc etməsini xahiş edin."
     }
   },
   "loanDocuments": {

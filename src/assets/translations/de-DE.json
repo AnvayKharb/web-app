@@ -11850,7 +11850,8 @@
         "rateUnknown": "Die Verfügbarkeit eines veröffentlichten Zinssatzes konnte nicht überprüft werden.",
         "noEffectiveRate": "Kein gültiger veröffentlichter Zinssatz",
         "simulationUnavailable": "Der Simulationsdienst ist nicht verfügbar.",
-        "simulationForbidden": "Eine Simulationsberechtigung ist erforderlich."
+        "simulationForbidden": "Eine Simulationsberechtigung ist erforderlich.",
+        "rateScheduled": "Der genehmigte Zinssatz gilt ab {{date}}."
       },
       "selectProductFirst": "Wählen Sie zuerst ein geeignetes Produkt aus.",
       "amountLabel": "Anlagebetrag ({{currency}})",
@@ -11979,6 +11980,12 @@
         "covered": "Der Saldo deckt den vorgeschlagenen Betrag, aber die Finanzierungsfähigkeit ist nicht geprüft. Mindestsalden, Einschränkungen und künftige Sperren werden nicht bewertet.",
         "quoteOnly": "Alle Simulationen sind reine Angebote. Die Finanzierungsfähigkeit ist nicht geprüft, und Mittel werden nie reserviert oder belastet."
       }
+    },
+    "availability": {
+      "unavailable": "Nicht verfügbare Produkte",
+      "noNativeProducts": "Es gibt noch kein Festgeldprodukt. Jedes Anlageprodukt beginnt als Festgeldprodukt.",
+      "manage": "Anlageprodukte verwalten",
+      "askAdministrator": "Bitten Sie einen Produktadministrator, die Anlagerichtlinie zu konfigurieren und einen Zinssatz zu veröffentlichen."
     }
   },
   "loanDocuments": {

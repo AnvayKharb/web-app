@@ -11848,7 +11848,8 @@
         "rateUnknown": "Upatikanaji wa kiwango kilichochapishwa haukuweza kuthibitishwa.",
         "noEffectiveRate": "Hakuna kiwango kilichochapishwa kinachotumika",
         "simulationUnavailable": "Huduma ya uigaji haipatikani.",
-        "simulationForbidden": "Ruhusa ya uigaji inahitajika."
+        "simulationForbidden": "Ruhusa ya uigaji inahitajika.",
+        "rateScheduled": "Kiwango kilichoidhinishwa kinaanza kutumika {{date}}."
       },
       "selectProductFirst": "Kwanza chagua bidhaa inayostahili.",
       "amountLabel": "Kiasi cha Uwekezaji ({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "Salio linatosha kiasi kilichopendekezwa, lakini ustahiki wa ufadhili haujathibitishwa. Salio la chini, vikwazo na uzuiaji wa baadaye havipimwi.",
         "quoteOnly": "Uigaji wote ni wa nukuu pekee. Ustahiki wa ufadhili haukaguliwi, na fedha hazihifadhiwi wala hazitolewi kamwe."
       }
+    },
+    "availability": {
+      "unavailable": "Bidhaa Zisizopatikana",
+      "noNativeProducts": "Bado hakuna bidhaa ya amana ya muda maalum. Kila bidhaa ya uwekezaji huanza kama bidhaa ya amana ya muda maalum.",
+      "manage": "Simamia Bidhaa za Uwekezaji",
+      "askAdministrator": "Mwombe msimamizi wa bidhaa asanidi sera ya uwekezaji na kuchapisha kiwango."
     }
   },
   "loanDocuments": {

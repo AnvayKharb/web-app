@@ -11848,7 +11848,8 @@
         "rateUnknown": "Não foi possível verificar a disponibilidade de uma taxa publicada.",
         "noEffectiveRate": "Sem taxa publicada em vigor",
         "simulationUnavailable": "O serviço de simulação está indisponível.",
-        "simulationForbidden": "É necessária permissão de simulação."
+        "simulationForbidden": "É necessária permissão de simulação.",
+        "rateScheduled": "A taxa aprovada entra em vigor em {{date}}."
       },
       "selectProductFirst": "Selecione primeiro um produto elegível.",
       "amountLabel": "Valor do investimento ({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "O saldo cobre o valor proposto, mas a elegibilidade de financiamento não está verificada. Saldos mínimos, restrições e cativos futuros não são avaliados.",
         "quoteOnly": "Todas as simulações são apenas de cotação. A elegibilidade de financiamento não é verificada e os fundos nunca são reservados nem debitados."
       }
+    },
+    "availability": {
+      "unavailable": "Produtos indisponíveis",
+      "noNativeProducts": "Ainda não existe nenhum produto de depósito a prazo. Todos os produtos de investimento começam como produtos de depósito a prazo.",
+      "manage": "Gerir produtos de investimento",
+      "askAdministrator": "Peça a um administrador de produtos para configurar a política de investimento e publicar uma taxa."
     }
   },
   "loanDocuments": {

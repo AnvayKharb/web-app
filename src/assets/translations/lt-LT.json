@@ -11848,7 +11848,8 @@
         "rateUnknown": "Nepavyko patikrinti paskelbtos palūkanų normos prieinamumo.",
         "noEffectiveRate": "Nėra galiojančios paskelbtos palūkanų normos",
         "simulationUnavailable": "Simuliacijos paslauga nepasiekiama.",
-        "simulationForbidden": "Reikalingas simuliacijos leidimas."
+        "simulationForbidden": "Reikalingas simuliacijos leidimas.",
+        "rateScheduled": "Patvirtinta norma įsigalioja {{date}}."
       },
       "selectProductFirst": "Pirmiausia pasirinkite tinkamą produktą.",
       "amountLabel": "Investicijų suma ({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "Likutis padengia siūlomą sumą, tačiau finansavimo tinkamumas nepatikrintas. Minimalūs likučiai, apribojimai ir būsimi blokavimai nevertinami.",
         "quoteOnly": "Visos simuliacijos yra tik pasiūlymai. Finansavimo tinkamumas netikrinamas, o lėšos niekada nerezervuojamos ir nenurašomos."
       }
+    },
+    "availability": {
+      "unavailable": "Neprieinami produktai",
+      "noNativeProducts": "Dar nėra nė vieno terminuotojo indėlio produkto. Kiekvienas investicinis produktas pradedamas kaip terminuotojo indėlio produktas.",
+      "manage": "Tvarkyti investicinius produktus",
+      "askAdministrator": "Paprašykite produktų administratoriaus sukonfigūruoti investavimo politiką ir paskelbti normą."
     }
   },
   "loanDocuments": {

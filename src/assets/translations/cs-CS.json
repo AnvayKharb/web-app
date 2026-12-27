@@ -11850,7 +11850,8 @@
         "rateUnknown": "Dostupnost zveřejněné sazby nelze ověřit.",
         "noEffectiveRate": "Žádná platná zveřejněná sazba",
         "simulationUnavailable": "Služba simulace není dostupná.",
-        "simulationForbidden": "Je vyžadováno oprávnění k simulaci."
+        "simulationForbidden": "Je vyžadováno oprávnění k simulaci.",
+        "rateScheduled": "Schválená sazba platí od {{date}}."
       },
       "selectProductFirst": "Nejprve vyberte způsobilý produkt.",
       "amountLabel": "Výše investice ({{currency}})",
@@ -11979,6 +11980,12 @@
         "covered": "Zůstatek pokrývá navrhovanou částku, ale způsobilost financování není ověřena. Minimální zůstatky, omezení a budoucí blokace se nehodnotí.",
         "quoteOnly": "Všechny simulace jsou pouze nabídky. Způsobilost financování není ověřena a prostředky se nikdy nerezervují ani neodepisují."
       }
+    },
+    "availability": {
+      "unavailable": "Nedostupné produkty",
+      "noNativeProducts": "Zatím neexistuje žádný produkt termínovaného vkladu. Každý investiční produkt začíná jako produkt termínovaného vkladu.",
+      "manage": "Spravovat investiční produkty",
+      "askAdministrator": "Požádejte správce produktů o nastavení investiční politiky a zveřejnění sazby."
     }
   },
   "loanDocuments": {

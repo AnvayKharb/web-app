@@ -11848,7 +11848,8 @@
         "rateUnknown": "La disponibilité d'un taux publié n'a pas pu être vérifiée.",
         "noEffectiveRate": "Aucun taux publié en vigueur",
         "simulationUnavailable": "Le service de simulation est indisponible.",
-        "simulationForbidden": "L'autorisation de simulation est requise."
+        "simulationForbidden": "L'autorisation de simulation est requise.",
+        "rateScheduled": "Le taux approuvé entre en vigueur le {{date}}."
       },
       "selectProductFirst": "Sélectionnez d'abord un produit éligible.",
       "amountLabel": "Montant de l'investissement ({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "Le solde couvre le montant proposé, mais l'éligibilité au financement n'est pas vérifiée. Les soldes minimums, restrictions et blocages futurs ne sont pas évalués.",
         "quoteOnly": "Toutes les simulations sont des cotations seules. L'éligibilité au financement n'est pas vérifiée, et les fonds ne sont jamais réservés ni débités."
       }
+    },
+    "availability": {
+      "unavailable": "Produits indisponibles",
+      "noNativeProducts": "Aucun produit de dépôt à terme n'existe encore. Tout produit d'investissement commence par un produit de dépôt à terme.",
+      "manage": "Gérer les produits d'investissement",
+      "askAdministrator": "Demandez à un administrateur de produits de configurer la politique d'investissement et de publier un taux."
     }
   },
   "loanDocuments": {

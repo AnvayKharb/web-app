@@ -11848,7 +11848,8 @@
         "rateUnknown": "Publicētās likmes pieejamību nevarēja pārbaudīt.",
         "noEffectiveRate": "Nav spēkā esošas publicētas likmes",
         "simulationUnavailable": "Simulācijas pakalpojums nav pieejams.",
-        "simulationForbidden": "Nepieciešama simulācijas atļauja."
+        "simulationForbidden": "Nepieciešama simulācijas atļauja.",
+        "rateScheduled": "Apstiprinātā likme stājas spēkā {{date}}."
       },
       "selectProductFirst": "Vispirms atlasiet piemērotu produktu.",
       "amountLabel": "Investīciju summa ({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "Atlikums sedz piedāvāto summu, taču finansējuma atbilstība nav pārbaudīta. Minimālie atlikumi, ierobežojumi un nākotnes bloķējumi netiek vērtēti.",
         "quoteOnly": "Visas simulācijas ir tikai piedāvājumi. Finansējuma atbilstība netiek pārbaudīta, un līdzekļi nekad netiek rezervēti vai norakstīti."
       }
+    },
+    "availability": {
+      "unavailable": "Nepieejamie produkti",
+      "noNativeProducts": "Vēl nav neviena termiņnoguldījuma produkta. Katrs ieguldījumu produkts sākas kā termiņnoguldījuma produkts.",
+      "manage": "Pārvaldīt ieguldījumu produktus",
+      "askAdministrator": "Lūdziet produktu administratoru konfigurēt ieguldījumu politiku un publicēt likmi."
     }
   },
   "loanDocuments": {

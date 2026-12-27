@@ -11848,7 +11848,8 @@
         "rateUnknown": "공시 금리의 사용 가능 여부를 확인할 수 없습니다.",
         "noEffectiveRate": "유효한 공시 금리 없음",
         "simulationUnavailable": "시뮬레이션 서비스를 사용할 수 없습니다.",
-        "simulationForbidden": "시뮬레이션 권한이 필요합니다."
+        "simulationForbidden": "시뮬레이션 권한이 필요합니다.",
+        "rateScheduled": "승인된 금리는 {{date}}부터 적용됩니다."
       },
       "selectProductFirst": "먼저 적격 상품을 선택하세요.",
       "amountLabel": "투자 금액({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "잔액이 제안 금액을 충족하지만 자금 조달 적격성은 확인되지 않았습니다. 최소 잔액, 제한 사항 및 향후 지급 정지는 평가되지 않습니다.",
         "quoteOnly": "모든 시뮬레이션은 견적 전용입니다. 자금 조달 적격성은 확인되지 않으며 자금을 예약하거나 출금하지 않습니다."
       }
+    },
+    "availability": {
+      "unavailable": "사용할 수 없는 상품",
+      "noNativeProducts": "아직 정기예금 상품이 없습니다. 모든 투자 상품은 정기예금 상품에서 시작합니다.",
+      "manage": "투자 상품 관리",
+      "askAdministrator": "상품 관리자에게 투자 정책 구성과 금리 공시를 요청하세요."
     }
   },
   "loanDocuments": {

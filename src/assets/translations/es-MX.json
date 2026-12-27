@@ -11983,7 +11983,8 @@
         "rateUnknown": "No se pudo verificar la disponibilidad de una tasa publicada.",
         "noEffectiveRate": "Sin tasa publicada vigente",
         "simulationUnavailable": "El servicio de simulación no está disponible.",
-        "simulationForbidden": "Se requiere permiso de simulación."
+        "simulationForbidden": "Se requiere permiso de simulación.",
+        "rateScheduled": "La tasa aprobada entra en vigor el {{date}}."
       },
       "selectProductFirst": "Primero seleccione un producto elegible.",
       "amountLabel": "Monto de la inversión ({{currency}})",
@@ -12112,6 +12113,12 @@
         "covered": "El saldo cubre el monto propuesto, pero la elegibilidad de fondeo no está verificada. No se evalúan saldos mínimos, restricciones ni retenciones futuras.",
         "quoteOnly": "Todas las simulaciones son solo de cotización. La elegibilidad de fondeo no está verificada y los fondos nunca se reservan ni debitan."
       }
+    },
+    "availability": {
+      "unavailable": "Productos no disponibles",
+      "noNativeProducts": "Aún no existe ningún producto de depósito a plazo fijo. Todo producto de inversión comienza como un producto de depósito a plazo fijo.",
+      "manage": "Administrar productos de inversión",
+      "askAdministrator": "Pida a un administrador de productos que configure la política de inversión y publique una tasa."
     }
   },
   "loanDocuments": {

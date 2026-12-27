@@ -11848,7 +11848,8 @@
         "rateUnknown": "Impossibile verificare la disponibilità di un tasso pubblicato.",
         "noEffectiveRate": "Nessun tasso pubblicato in vigore",
         "simulationUnavailable": "Il servizio di simulazione non è disponibile.",
-        "simulationForbidden": "È richiesta l'autorizzazione alla simulazione."
+        "simulationForbidden": "È richiesta l'autorizzazione alla simulazione.",
+        "rateScheduled": "Il tasso approvato entra in vigore il {{date}}."
       },
       "selectProductFirst": "Seleziona prima un prodotto idoneo.",
       "amountLabel": "Importo dell'investimento ({{currency}})",
@@ -11977,6 +11978,12 @@
         "covered": "Il saldo copre l'importo proposto, ma l'idoneità della provvista non è verificata. Saldi minimi, restrizioni e vincoli futuri non vengono valutati.",
         "quoteOnly": "Tutte le simulazioni sono di sola quotazione. L'idoneità della provvista non è verificata e i fondi non vengono mai riservati né addebitati."
       }
+    },
+    "availability": {
+      "unavailable": "Prodotti non disponibili",
+      "noNativeProducts": "Non esiste ancora alcun prodotto di deposito a termine. Ogni prodotto di investimento nasce come prodotto di deposito a termine.",
+      "manage": "Gestisci prodotti di investimento",
+      "askAdministrator": "Chiedi a un amministratore dei prodotti di configurare la politica di investimento e pubblicare un tasso."
     }
   },
   "loanDocuments": {

@@ -11981,7 +11981,8 @@
         "rateUnknown": "Published rate availability could not be verified.",
         "noEffectiveRate": "No effective published rate",
         "simulationUnavailable": "The simulation service is unavailable.",
-        "simulationForbidden": "Simulation permission is required."
+        "simulationForbidden": "Simulation permission is required.",
+        "rateScheduled": "The approved rate takes effect on {{date}}."
       },
       "selectProductFirst": "Select an eligible product first.",
       "amountLabel": "Investment Amount ({{currency}})",
@@ -12110,6 +12111,12 @@
         "covered": "The balance covers the proposed amount, but funding eligibility is not verified. Minimum balances, restrictions and future holds are not assessed.",
         "quoteOnly": "All simulations are quote-only. Funding eligibility is not verified, and funds are never reserved or debited."
       }
+    },
+    "availability": {
+      "unavailable": "Unavailable Products",
+      "noNativeProducts": "No fixed deposit product exists yet. Every investment product starts as a fixed deposit product.",
+      "manage": "Manage Investment Products",
+      "askAdministrator": "Ask a product administrator to configure the investment policy and publish a rate."
     }
   },
   "loanDocuments": {
