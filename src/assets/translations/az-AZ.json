@@ -10895,7 +10895,11 @@
         "application": "Başqa bir yeniləmə bu tətbiqi dəyişdi. Ən son qaralamanı yeniləyin və nəzərdən keçirin.",
         "beneficiary": "Təqdimat dəyişdirildi. Ən son benefisiarları yeniləyin və nəzərdən keçirin.",
         "contract": "Tətbiq, ayırma və ya müqavilə versiyası dəyişdi. Rekord hazırlamadan əvvəl yeniləyin.",
-        "validate": "Hazırlıq yoxlamasını təsdiqləmək mümkün olmadı. Ən son statusu yeniləyin və nəzərdən keçirin."
+        "validate": "Hazırlıq yoxlamasını təsdiqləmək mümkün olmadı. Ən son statusu yeniləyin və nəzərdən keçirin.",
+        "document": "Müqavilənin versiyası dəyişib. Sənədi bağlamazdan əvvəl yeniləyin.",
+        "submission": "Bu müddətdə müraciət dəyişib. Cari statusu görmək üçün yeniləyin.",
+        "authorization": "Bu müddətdə müraciət dəyişib. Cari statusu görmək üçün yeniləyin.",
+        "return": "Bu müddətdə müraciət dəyişib. Cari statusu görmək üçün yeniləyin."
       },
       "history": {
         "application": "Tətbiq Audit Tarixçəsi",
@@ -10954,6 +10958,14 @@
         "CONTRACT_STALE": "Tətbiq və ya yerləşdirmə dəyişdirildi. Ən son düzəlişləri nəzərdən keçirin və yeni rekord hazırlayın.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Təsdiqlənmiş müqavilə sənədi şablonu mövcud deyil.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Server imza yoxlamasını dəstəkləmir."
+      },
+      "documentLinked": "İmzalanmış müqavilə bağlandı.",
+      "submitted": "Müraciət göndərildi. Başqa istifadəçi təsdiqləyənə qədər vəsait hərəkət etmir.",
+      "returned": "Müraciət yenidən qaralamadır və redaktə edilə bilər.",
+      "openingForbidden": "İnvestisiya açılmadı və vəsait hərəkət etmədi. İstifadəçinizin müddətli depozit hesablarını yaratmaq, təsdiqləmək və aktivləşdirmək icazəsi olmalıdır.",
+      "refused": {
+        "submission": "Bu tələblər yerinə yetirilmədiyi üçün müraciət göndərilmədi.",
+        "authorization": "Bu tələblər yerinə yetirilmədiyi üçün investisiya açılmadı və vəsait hərəkət etmədi."
       }
     },
     "management": {

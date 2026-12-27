@@ -11040,7 +11040,11 @@
         "application": "Another update changed this application. Refresh and review the latest draft.",
         "beneficiary": "The allocation was modified. Refresh and review the latest beneficiaries.",
         "contract": "The application, allocation or contract version changed. Refresh before preparing the record.",
-        "validate": "The readiness check could not be confirmed. Refresh and review the latest status."
+        "validate": "The readiness check could not be confirmed. Refresh and review the latest status.",
+        "document": "The contract version changed. Refresh before linking the document.",
+        "submission": "The application changed in the meantime. Refresh to see its current status.",
+        "authorization": "The application changed in the meantime. Refresh to see its current status.",
+        "return": "The application changed in the meantime. Refresh to see its current status."
       },
       "history": {
         "application": "Application Audit History",
@@ -11099,6 +11103,14 @@
         "CONTRACT_STALE": "The application or allocation changed. Review the latest revisions and prepare a new record.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "An approved contract document template is unavailable.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "The server does not support signature verification."
+      },
+      "documentLinked": "The signed contract was linked.",
+      "submitted": "The application was submitted. No funds move until another user authorizes it.",
+      "returned": "The application is a draft again and can be edited.",
+      "openingForbidden": "The investment was not opened and no funds moved. Your user needs permission to create, approve and activate fixed deposit accounts.",
+      "refused": {
+        "submission": "The application was not submitted because these requirements are not met.",
+        "authorization": "The investment was not opened and no funds moved because these requirements are not met."
       }
     },
     "management": {

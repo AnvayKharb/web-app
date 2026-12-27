@@ -10909,7 +10909,11 @@
         "application": "Durch ein weiteres Update wurde diese Anwendung geändert. Aktualisieren und überprüfen Sie den neuesten Entwurf.",
         "beneficiary": "Die Zuordnung wurde geändert. Aktualisieren und überprüfen Sie die neuesten Begünstigten.",
         "contract": "Die Antrags-, Kontingent- oder Vertragsversion hat sich geändert. Aktualisieren Sie, bevor Sie den Datensatz vorbereiten.",
-        "validate": "Die Bereitschaftsprüfung konnte nicht bestätigt werden. Aktualisieren und überprüfen Sie den neuesten Status."
+        "validate": "Die Bereitschaftsprüfung konnte nicht bestätigt werden. Aktualisieren und überprüfen Sie den neuesten Status.",
+        "document": "Die Vertragsversion hat sich geändert. Aktualisieren Sie, bevor Sie das Dokument verknüpfen.",
+        "submission": "Der Antrag hat sich inzwischen geändert. Aktualisieren Sie, um den aktuellen Status zu sehen.",
+        "authorization": "Der Antrag hat sich inzwischen geändert. Aktualisieren Sie, um den aktuellen Status zu sehen.",
+        "return": "Der Antrag hat sich inzwischen geändert. Aktualisieren Sie, um den aktuellen Status zu sehen."
       },
       "history": {
         "application": "Verlauf der Anwendungsprüfung",
@@ -10968,6 +10972,14 @@
         "CONTRACT_STALE": "Die Anwendung oder Zuordnung hat sich geändert. Überprüfen Sie die neuesten Revisionen und bereiten Sie einen neuen Datensatz vor.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Eine genehmigte Vertragsdokumentvorlage ist nicht verfügbar.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Der Server unterstützt keine Signaturüberprüfung."
+      },
+      "documentLinked": "Der unterschriebene Vertrag wurde verknüpft.",
+      "submitted": "Der Antrag wurde eingereicht. Es fließen keine Mittel, bis ein anderer Benutzer ihn autorisiert.",
+      "returned": "Der Antrag ist wieder ein Entwurf und kann bearbeitet werden.",
+      "openingForbidden": "Die Anlage wurde nicht eröffnet und es flossen keine Mittel. Ihr Benutzer benötigt die Berechtigung, Festgeldkonten anzulegen, zu genehmigen und zu aktivieren.",
+      "refused": {
+        "submission": "Der Antrag wurde nicht eingereicht, weil diese Voraussetzungen nicht erfüllt sind.",
+        "authorization": "Die Anlage wurde nicht eröffnet und es flossen keine Mittel, weil diese Voraussetzungen nicht erfüllt sind."
       }
     },
     "management": {

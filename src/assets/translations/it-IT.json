@@ -10907,7 +10907,11 @@
         "application": "Un altro aggiornamento ha cambiato questa applicazione. Aggiorna e rivedi l'ultima bozza.",
         "beneficiary": "L'allocazione è stata modificata. Aggiorna e rivedi gli ultimi beneficiari.",
         "contract": "La domanda, l'assegnazione o la versione del contratto sono cambiati. Aggiornare prima di preparare il record.",
-        "validate": "Non è stato possibile confermare il controllo di disponibilità. Aggiorna e rivedi lo stato più recente."
+        "validate": "Non è stato possibile confermare il controllo di disponibilità. Aggiorna e rivedi lo stato più recente.",
+        "document": "La versione del contratto è cambiata. Aggiorna prima di collegare il documento.",
+        "submission": "Nel frattempo la richiesta è cambiata. Aggiorna per vederne lo stato attuale.",
+        "authorization": "Nel frattempo la richiesta è cambiata. Aggiorna per vederne lo stato attuale.",
+        "return": "Nel frattempo la richiesta è cambiata. Aggiorna per vederne lo stato attuale."
       },
       "history": {
         "application": "Cronologia dell'audit dell'applicazione",
@@ -10966,6 +10970,14 @@
         "CONTRACT_STALE": "La domanda o l'assegnazione è cambiata. Rivedi le ultime revisioni e prepara un nuovo record.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Un modello di documento contrattuale approvato non è disponibile.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Il server non supporta la verifica della firma."
+      },
+      "documentLinked": "Il contratto firmato è stato collegato.",
+      "submitted": "La richiesta è stata inviata. Nessun fondo viene mosso finché un altro utente non la autorizza.",
+      "returned": "La richiesta è di nuovo una bozza e può essere modificata.",
+      "openingForbidden": "L'investimento non è stato aperto e nessun fondo è stato mosso. Il tuo utente deve poter creare, approvare e attivare conti di deposito a termine.",
+      "refused": {
+        "submission": "La richiesta non è stata inviata perché questi requisiti non sono soddisfatti.",
+        "authorization": "L'investimento non è stato aperto e nessun fondo è stato mosso perché questi requisiti non sono soddisfatti."
       }
     },
     "management": {

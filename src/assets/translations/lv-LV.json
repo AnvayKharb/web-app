@@ -10907,7 +10907,11 @@
         "application": "Cits atjauninājums mainīja šo lietojumprogrammu. Atsvaidziniet un pārskatiet jaunāko melnrakstu.",
         "beneficiary": "Piešķīrums tika mainīts. Atsvaidziniet un pārskatiet jaunākos saņēmējus.",
         "contract": "Mainīta pieteikuma, piešķīruma vai līguma versija. Pirms ieraksta sagatavošanas atsvaidziniet.",
-        "validate": "Gatavības pārbaudi nevarēja apstiprināt. Atsvaidziniet un pārskatiet jaunāko statusu."
+        "validate": "Gatavības pārbaudi nevarēja apstiprināt. Atsvaidziniet un pārskatiet jaunāko statusu.",
+        "document": "Līguma versija ir mainījusies. Pirms dokumenta piesaistīšanas atsvaidziniet datus.",
+        "submission": "Pieteikums pa šo laiku ir mainījies. Atsvaidziniet, lai redzētu tā pašreizējo statusu.",
+        "authorization": "Pieteikums pa šo laiku ir mainījies. Atsvaidziniet, lai redzētu tā pašreizējo statusu.",
+        "return": "Pieteikums pa šo laiku ir mainījies. Atsvaidziniet, lai redzētu tā pašreizējo statusu."
       },
       "history": {
         "application": "Lietojumprogrammu audita vēsture",
@@ -10966,6 +10970,14 @@
         "CONTRACT_STALE": "Pieteikums vai piešķīrums ir mainīti. Pārskatiet jaunākos labojumus un sagatavojiet jaunu ierakstu.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Apstiprināta līguma dokumenta veidne nav pieejama.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Serveris neatbalsta paraksta pārbaudi."
+      },
+      "documentLinked": "Parakstītais līgums ir piesaistīts.",
+      "submitted": "Pieteikums ir iesniegts. Līdzekļi netiek pārvietoti, kamēr to neapstiprina cits lietotājs.",
+      "returned": "Pieteikums atkal ir melnraksts un to var rediģēt.",
+      "openingForbidden": "Ieguldījums netika atvērts un līdzekļi netika pārvietoti. Jūsu lietotājam vajadzīga atļauja izveidot, apstiprināt un aktivizēt termiņnoguldījumu kontus.",
+      "refused": {
+        "submission": "Pieteikums netika iesniegts, jo šīs prasības nav izpildītas.",
+        "authorization": "Ieguldījums netika atvērts un līdzekļi netika pārvietoti, jo šīs prasības nav izpildītas."
       }
     },
     "management": {

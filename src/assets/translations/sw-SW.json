@@ -10907,7 +10907,11 @@
         "application": "Sasisho lingine lilibadilisha programu hii. Onyesha upya na uhakiki rasimu ya hivi punde.",
         "beneficiary": "Mgao ulirekebishwa. Onyesha upya na ukague walengwa wa hivi punde.",
         "contract": "The application, allocation or contract version changed. Onyesha upya kabla ya kuandaa rekodi.",
-        "validate": "Ukaguzi wa utayari haukuweza kuthibitishwa. Onyesha upya na uhakiki hali ya hivi punde."
+        "validate": "Ukaguzi wa utayari haukuweza kuthibitishwa. Onyesha upya na uhakiki hali ya hivi punde.",
+        "document": "Toleo la mkataba limebadilika. Onyesha upya kabla ya kuunganisha waraka.",
+        "submission": "Ombi limebadilika kwa sasa. Onyesha upya ili uone hali yake ya sasa.",
+        "authorization": "Ombi limebadilika kwa sasa. Onyesha upya ili uone hali yake ya sasa.",
+        "return": "Ombi limebadilika kwa sasa. Onyesha upya ili uone hali yake ya sasa."
       },
       "history": {
         "application": "Historia ya Ukaguzi wa Maombi",
@@ -10966,6 +10970,14 @@
         "CONTRACT_STALE": "Ombi au mgao umebadilika. Kagua masahihisho ya hivi punde na uandae rekodi mpya.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Kiolezo cha hati ya mkataba kilichoidhinishwa hakipatikani.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Seva haiauni uthibitishaji wa sahihi."
+      },
+      "documentLinked": "Mkataba uliosainiwa umeunganishwa.",
+      "submitted": "Ombi limewasilishwa. Hakuna fedha zitakazohamishwa hadi mtumiaji mwingine aliidhinishe.",
+      "returned": "Ombi ni rasimu tena na linaweza kuhaririwa.",
+      "openingForbidden": "Uwekezaji haukufunguliwa na hakuna fedha zilizohamishwa. Mtumiaji wako anahitaji ruhusa ya kuunda, kuidhinisha na kuwasha akaunti za amana ya muda maalum.",
+      "refused": {
+        "submission": "Ombi halikuwasilishwa kwa sababu mahitaji haya hayajatimizwa.",
+        "authorization": "Uwekezaji haukufunguliwa na hakuna fedha zilizohamishwa kwa sababu mahitaji haya hayajatimizwa."
       }
     },
     "management": {

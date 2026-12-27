@@ -10909,7 +10909,11 @@
         "application": "Další aktualizace změnila tuto aplikaci. Aktualizujte a zkontrolujte nejnovější verzi.",
         "beneficiary": "Alokace byla upravena. Aktualizujte a zkontrolujte nejnovější příjemce.",
         "contract": "Změnila se verze aplikace, přidělení nebo smlouvy. Před přípravou záznamu obnovte.",
-        "validate": "Kontrolu připravenosti se nepodařilo potvrdit. Obnovte a zkontrolujte nejnovější stav."
+        "validate": "Kontrolu připravenosti se nepodařilo potvrdit. Obnovte a zkontrolujte nejnovější stav.",
+        "document": "Verze smlouvy se změnila. Před propojením dokumentu obnovte údaje.",
+        "submission": "Žádost se mezitím změnila. Obnovte údaje a zobrazte její aktuální stav.",
+        "authorization": "Žádost se mezitím změnila. Obnovte údaje a zobrazte její aktuální stav.",
+        "return": "Žádost se mezitím změnila. Obnovte údaje a zobrazte její aktuální stav."
       },
       "history": {
         "application": "Historie auditu aplikace",
@@ -10968,6 +10972,14 @@
         "CONTRACT_STALE": "Změnila se aplikace nebo přidělení. Prohlédněte si poslední revize a připravte nový záznam.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Schválený vzor smluvního dokumentu není k dispozici.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Server nepodporuje ověřování podpisů."
+      },
+      "documentLinked": "Podepsaná smlouva byla propojena.",
+      "submitted": "Žádost byla odeslána. Dokud ji neschválí jiný uživatel, žádné prostředky se nepřesunou.",
+      "returned": "Žádost je opět konceptem a lze ji upravit.",
+      "openingForbidden": "Investice nebyla otevřena a žádné prostředky se nepřesunuly. Váš uživatel potřebuje oprávnění vytvářet, schvalovat a aktivovat účty termínovaných vkladů.",
+      "refused": {
+        "submission": "Žádost nebyla odeslána, protože tyto požadavky nejsou splněny.",
+        "authorization": "Investice nebyla otevřena a žádné prostředky se nepřesunuly, protože tyto požadavky nejsou splněny."
       }
     },
     "management": {

@@ -10907,7 +10907,11 @@
         "application": "Une autre mise à jour a modifié cette application. Actualisez et examinez la dernière version.",
         "beneficiary": "La répartition a été modifiée. Actualisez et examinez les derniers bénéficiaires.",
         "contract": "La version de la demande, de l'attribution ou du contrat a changé. Actualisez avant de préparer l’enregistrement.",
-        "validate": "Le contrôle de préparation n'a pas pu être confirmé. Actualisez et consultez le dernier statut."
+        "validate": "Le contrôle de préparation n'a pas pu être confirmé. Actualisez et consultez le dernier statut.",
+        "document": "La version du contrat a changé. Actualisez avant d'associer le document.",
+        "submission": "La demande a changé entre-temps. Actualisez pour voir son état actuel.",
+        "authorization": "La demande a changé entre-temps. Actualisez pour voir son état actuel.",
+        "return": "La demande a changé entre-temps. Actualisez pour voir son état actuel."
       },
       "history": {
         "application": "Historique d'audit des applications",
@@ -10966,6 +10970,14 @@
         "CONTRACT_STALE": "La demande ou l'attribution a changé. Passez en revue les dernières révisions et préparez un nouveau dossier.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Un modèle de document contractuel approuvé n’est pas disponible.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Le serveur ne prend pas en charge la vérification de signature."
+      },
+      "documentLinked": "Le contrat signé a été associé.",
+      "submitted": "La demande a été soumise. Aucun fonds n'est transféré tant qu'un autre utilisateur ne l'a pas autorisée.",
+      "returned": "La demande est de nouveau un brouillon et peut être modifiée.",
+      "openingForbidden": "L'investissement n'a pas été ouvert et aucun fonds n'a été transféré. Votre utilisateur doit pouvoir créer, approuver et activer des comptes de dépôt à terme.",
+      "refused": {
+        "submission": "La demande n'a pas été soumise car ces conditions ne sont pas remplies.",
+        "authorization": "L'investissement n'a pas été ouvert et aucun fonds n'a été transféré car ces conditions ne sont pas remplies."
       }
     },
     "management": {

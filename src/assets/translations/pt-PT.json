@@ -10907,7 +10907,11 @@
         "application": "Outra atualização mudou este aplicativo. Atualize e revise o rascunho mais recente.",
         "beneficiary": "A alocação foi modificada. Atualize e revise os beneficiários mais recentes.",
         "contract": "A versão da aplicação, alocação ou contrato foi alterada. Atualize antes de preparar o registro.",
-        "validate": "A verificação de prontidão não pôde ser confirmada. Atualize e revise o status mais recente."
+        "validate": "A verificação de prontidão não pôde ser confirmada. Atualize e revise o status mais recente.",
+        "document": "A versão do contrato mudou. Atualize antes de associar o documento.",
+        "submission": "Entretanto, o pedido mudou. Atualize para ver o estado atual.",
+        "authorization": "Entretanto, o pedido mudou. Atualize para ver o estado atual.",
+        "return": "Entretanto, o pedido mudou. Atualize para ver o estado atual."
       },
       "history": {
         "application": "Histórico de auditoria de aplicativos",
@@ -10966,6 +10970,14 @@
         "CONTRACT_STALE": "A aplicação ou alocação foi alterada. Revise as revisões mais recentes e prepare um novo registro.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Um modelo de documento de contrato aprovado não está disponível.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "O servidor não oferece suporte à verificação de assinatura."
+      },
+      "documentLinked": "O contrato assinado foi associado.",
+      "submitted": "O pedido foi submetido. Nenhum valor é movimentado até outro utilizador o autorizar.",
+      "returned": "O pedido voltou a ser um rascunho e pode ser editado.",
+      "openingForbidden": "O investimento não foi aberto e nenhum valor foi movimentado. O seu utilizador precisa de permissão para criar, aprovar e ativar contas de depósito a prazo.",
+      "refused": {
+        "submission": "O pedido não foi submetido porque estes requisitos não estão cumpridos.",
+        "authorization": "O investimento não foi aberto e nenhum valor foi movimentado porque estes requisitos não estão cumpridos."
       }
     },
     "management": {

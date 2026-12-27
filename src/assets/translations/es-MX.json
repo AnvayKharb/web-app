@@ -11042,7 +11042,11 @@
         "application": "Otra actualización cambió esta aplicación. Actualizar y revisar el último borrador.",
         "beneficiary": "Se modificó la asignación. Actualizar y revisar los últimos beneficiarios.",
         "contract": "La versión de la solicitud, asignación o contrato cambió. Actualizar antes de preparar el registro.",
-        "validate": "No se pudo confirmar la verificación de disponibilidad. Actualizar y revisar el estado más reciente."
+        "validate": "No se pudo confirmar la verificación de disponibilidad. Actualizar y revisar el estado más reciente.",
+        "document": "La versión del contrato cambió. Actualice antes de vincular el documento.",
+        "submission": "La solicitud cambió mientras tanto. Actualice para ver su estado actual.",
+        "authorization": "La solicitud cambió mientras tanto. Actualice para ver su estado actual.",
+        "return": "La solicitud cambió mientras tanto. Actualice para ver su estado actual."
       },
       "history": {
         "application": "Historial de auditoría de aplicaciones",
@@ -11101,6 +11105,14 @@
         "CONTRACT_STALE": "La aplicación o asignación cambió. Revise las últimas revisiones y prepare un nuevo registro.",
         "CONTRACT_TEMPLATE_UNAVAILABLE": "No hay disponible una plantilla de documento de contrato aprobado.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "El servidor no admite la verificación de firmas."
+      },
+      "documentLinked": "El contrato firmado fue vinculado.",
+      "submitted": "La solicitud fue enviada. No se mueven fondos hasta que otro usuario la autorice.",
+      "returned": "La solicitud es de nuevo un borrador y se puede editar.",
+      "openingForbidden": "La inversión no se abrió y no se movieron fondos. Su usuario necesita permiso para crear, aprobar y activar cuentas de depósito a plazo fijo.",
+      "refused": {
+        "submission": "La solicitud no se envió porque no se cumplen estos requisitos.",
+        "authorization": "La inversión no se abrió y no se movieron fondos porque no se cumplen estos requisitos."
       }
     },
     "management": {
