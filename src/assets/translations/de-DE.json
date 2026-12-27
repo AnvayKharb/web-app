@@ -10973,9 +10973,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Eine genehmigte Vertragsdokumentvorlage ist nicht verfügbar.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Der Server unterstützt keine Signaturüberprüfung."
       },
+      "review": "Antrag prüfen",
       "documentLinked": "Der unterschriebene Vertrag wurde verknüpft.",
       "submitted": "Der Antrag wurde eingereicht. Es fließen keine Mittel, bis ein anderer Benutzer ihn autorisiert.",
       "returned": "Der Antrag ist wieder ein Entwurf und kann bearbeitet werden.",
+      "investmentAccount": "Anlagekonto",
+      "openingDate": "Eröffnungsdatum",
       "openingForbidden": "Die Anlage wurde nicht eröffnet und es flossen keine Mittel. Ihr Benutzer benötigt die Berechtigung, Festgeldkonten anzulegen, zu genehmigen und zu aktivieren.",
       "refused": {
         "submission": "Der Antrag wurde nicht eingereicht, weil diese Voraussetzungen nicht erfüllt sind.",
@@ -11003,29 +11006,21 @@
       "portfolio": {
         "title": "Anlageportfolio",
         "prepare": "Neue Anlage vorbereiten",
-        "discovery": "Das Backend bietet keine Auflistung der Anlagen eines Kunden. Dieses Portfolio zeigt Anlageanträge, die für diesen Kunden anhand der in diesem Browser verfolgten Referenzen verifiziert wurden. Native Festgeldkonten werden nicht als Anlagen eingestuft.",
-        "trackLabel": "Referenz des Anlageantrags",
-        "trackHint": "Geben Sie die Antrags-ID aus dem Anlagevertragsabschluss ein.",
-        "track": "Anlage verfolgen",
-        "tracked": "Die Anlage wurde für diesen Kunden verifiziert und dem Portfolio hinzugefügt.",
-        "alreadyTracked": "Diese Anlage ist bereits im Portfolio.",
-        "unclassified": "{{count}} native Festgeldkonten dieses Kunden sind mit keinem verifizierten Anlageantrag verknüpft und werden hier nicht angezeigt.",
+        "discovery": "Zeigt alle Anlageanträge dieses Kunden. Außerhalb des Anlageprozesses eröffnete Festgelder stehen bei den Kundenkonten.",
         "viewAccounts": "Kundenkonten anzeigen",
         "search": "Anlagen durchsuchen",
         "verifying": "Anlagen werden verifiziert…",
-        "empty": "Für diesen Kunden werden keine Anlagen verfolgt. Verfolgen Sie eine Antragsreferenz oder bereiten Sie eine neue Anlage vor.",
+        "empty": "Dieser Kunde hat noch keine Anlagen.",
         "noMatches": "Keine Anlage entspricht der aktuellen Suche und den Filtern.",
-        "nativeMismatch": "Das verknüpfte native Konto gehört nicht zu den Festgeldkonten dieses Kunden.",
         "open": "Öffnen",
         "openLabel": "Anlage {{reference}} öffnen",
-        "remove": "Entfernen",
-        "removeLabel": "Anlage {{reference}} aus dem Portfolio entfernen",
-        "evidencePartial": "Einige Servicing-Nachweise konnten nicht geladen werden.",
         "sortBy": "Sortieren nach",
         "sortOrder": "Sortierreihenfolge",
         "ascending": "Aufsteigend",
         "descending": "Absteigend",
-        "pagination": "Seiten des Anlageportfolios"
+        "pagination": "Seiten des Anlageportfolios",
+        "accountNumber": "Konto {{account}}",
+        "rangeInvalid": "Der Fälligkeitszeitraum muss am oder nach seinem Beginn enden."
       },
       "columns": {
         "reference": "Referenz"
@@ -11318,7 +11313,9 @@
         "OPEN": "Offen",
         "NO_MATCHING_FINDING": "Keine zugehörige Feststellung",
         "EVIDENCE_ELIGIBLE": "Berechtigt",
-        "EVIDENCE_INELIGIBLE": "Nicht berechtigt"
+        "EVIDENCE_INELIGIBLE": "Nicht berechtigt",
+        "PENDING_AUTHORIZATION": "Autorisierung ausstehend",
+        "FUNDED": "Finanziert"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "Das Geschäftsdatum des Mandanten ist nicht verfügbar.",

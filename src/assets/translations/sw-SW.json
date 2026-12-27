@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Kiolezo cha hati ya mkataba kilichoidhinishwa hakipatikani.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Seva haiauni uthibitishaji wa sahihi."
       },
+      "review": "Kagua Ombi",
       "documentLinked": "Mkataba uliosainiwa umeunganishwa.",
       "submitted": "Ombi limewasilishwa. Hakuna fedha zitakazohamishwa hadi mtumiaji mwingine aliidhinishe.",
       "returned": "Ombi ni rasimu tena na linaweza kuhaririwa.",
+      "investmentAccount": "Akaunti ya Uwekezaji",
+      "openingDate": "Tarehe ya Kufungua",
       "openingForbidden": "Uwekezaji haukufunguliwa na hakuna fedha zilizohamishwa. Mtumiaji wako anahitaji ruhusa ya kuunda, kuidhinisha na kuwasha akaunti za amana ya muda maalum.",
       "refused": {
         "submission": "Ombi halikuwasilishwa kwa sababu mahitaji haya hayajatimizwa.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "Jalada la uwekezaji",
         "prepare": "Andaa uwekezaji mpya",
-        "discovery": "Seva haitoi orodha ya uwekezaji wa mteja. Jalada hili linaonyesha maombi ya uwekezaji yaliyothibitishwa ya mteja huyu kutoka kwa marejeleo yanayofuatiliwa katika kivinjari hiki. Akaunti za asili za amana za muda maalum haziainishwi kama uwekezaji.",
-        "trackLabel": "Rejeleo la ombi la uwekezaji",
-        "trackHint": "Weka kitambulisho cha ombi kinachoonyeshwa katika Mikataba ya Uwekezaji.",
-        "track": "Fuatilia uwekezaji",
-        "tracked": "Uwekezaji umethibitishwa kwa mteja huyu na kuongezwa kwenye jalada.",
-        "alreadyTracked": "Uwekezaji huu tayari uko kwenye jalada.",
-        "unclassified": "Akaunti {{count}} za asili za amana za muda maalum za mteja huyu hazijaunganishwa na ombi la uwekezaji lililothibitishwa na hazionyeshwi hapa.",
+        "discovery": "Huonyesha kila ombi la uwekezaji la mteja huyu. Amana za muda maalum zilizofunguliwa nje ya mchakato wa uwekezaji zimeorodheshwa pamoja na akaunti za mteja.",
         "viewAccounts": "Tazama akaunti za mteja",
         "search": "Tafuta uwekezaji",
         "verifying": "Inathibitisha uwekezaji…",
-        "empty": "Hakuna uwekezaji unaofuatiliwa kwa mteja huyu. Fuatilia rejeleo la ombi au andaa uwekezaji mpya.",
+        "empty": "Mteja huyu bado hana uwekezaji.",
         "noMatches": "Hakuna uwekezaji unaolingana na utafutaji na vichujio vya sasa.",
-        "nativeMismatch": "Akaunti ya asili iliyounganishwa haimo kati ya akaunti za amana za muda maalum za mteja huyu.",
         "open": "Fungua",
         "openLabel": "Fungua uwekezaji {{reference}}",
-        "remove": "Ondoa",
-        "removeLabel": "Ondoa uwekezaji {{reference}} kwenye jalada",
-        "evidencePartial": "Baadhi ya ushahidi wa huduma haukuweza kupakiwa.",
         "sortBy": "Panga kwa",
         "sortOrder": "Mpangilio",
         "ascending": "Kupanda",
         "descending": "Kushuka",
-        "pagination": "Kurasa za jalada la uwekezaji"
+        "pagination": "Kurasa za jalada la uwekezaji",
+        "accountNumber": "Akaunti {{account}}",
+        "rangeInvalid": "Kipindi cha ukomavu lazima kiishe tarehe ya kuanza kwake au baadaye."
       },
       "columns": {
         "reference": "Rejeleo"
@@ -11316,7 +11311,9 @@
         "OPEN": "Wazi",
         "NO_MATCHING_FINDING": "Hakuna matokeo yanayolingana",
         "EVIDENCE_ELIGIBLE": "Inastahiki",
-        "EVIDENCE_INELIGIBLE": "Haistahiki"
+        "EVIDENCE_INELIGIBLE": "Haistahiki",
+        "PENDING_AUTHORIZATION": "Inasubiri Idhini",
+        "FUNDED": "Imefadhiliwa"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "Tarehe ya biashara ya mpangaji haipatikani.",

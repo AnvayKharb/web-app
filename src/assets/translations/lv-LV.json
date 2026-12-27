@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Apstiprināta līguma dokumenta veidne nav pieejama.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Serveris neatbalsta paraksta pārbaudi."
       },
+      "review": "Pārskatīt pieteikumu",
       "documentLinked": "Parakstītais līgums ir piesaistīts.",
       "submitted": "Pieteikums ir iesniegts. Līdzekļi netiek pārvietoti, kamēr to neapstiprina cits lietotājs.",
       "returned": "Pieteikums atkal ir melnraksts un to var rediģēt.",
+      "investmentAccount": "Ieguldījumu konts",
+      "openingDate": "Atvēršanas datums",
       "openingForbidden": "Ieguldījums netika atvērts un līdzekļi netika pārvietoti. Jūsu lietotājam vajadzīga atļauja izveidot, apstiprināt un aktivizēt termiņnoguldījumu kontus.",
       "refused": {
         "submission": "Pieteikums netika iesniegts, jo šīs prasības nav izpildītas.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "Ieguldījumu portfelis",
         "prepare": "Sagatavot jaunu ieguldījumu",
-        "discovery": "Serveris nenodrošina klienta ieguldījumu sarakstu. Šajā portfelī redzami pārbaudīti šī klienta ieguldījumu pieteikumi pēc atsaucēm, kas izsekotas šajā pārlūkprogrammā. Vietējie termiņnoguldījumu konti netiek klasificēti kā ieguldījumi.",
-        "trackLabel": "Ieguldījuma pieteikuma atsauce",
-        "trackHint": "Ievadiet pieteikuma ID, kas redzams sadaļā Ieguldījumu līgumu slēgšana.",
-        "track": "Izsekot ieguldījumu",
-        "tracked": "Ieguldījums ir pārbaudīts šim klientam un pievienots portfelim.",
-        "alreadyTracked": "Šis ieguldījums jau ir portfelī.",
-        "unclassified": "{{count}} šī klienta vietējie termiņnoguldījumu konti nav saistīti ar pārbaudītu ieguldījuma pieteikumu un šeit netiek rādīti.",
+        "discovery": "Rāda visus šī klienta ieguldījumu pieteikumus. Ārpus ieguldījumu procesa atvērtie termiņnoguldījumi ir redzami pie klienta kontiem.",
         "viewAccounts": "Skatīt klienta kontus",
         "search": "Meklēt ieguldījumus",
         "verifying": "Notiek ieguldījumu pārbaude…",
-        "empty": "Šim klientam netiek izsekoti ieguldījumi. Izsekojiet pieteikuma atsauci vai sagatavojiet jaunu ieguldījumu.",
+        "empty": "Šim klientam vēl nav ieguldījumu.",
         "noMatches": "Pašreizējai meklēšanai un filtriem neatbilst neviens ieguldījums.",
-        "nativeMismatch": "Saistītais vietējais konts nav starp šī klienta termiņnoguldījumu kontiem.",
         "open": "Atvērt",
         "openLabel": "Atvērt ieguldījumu {{reference}}",
-        "remove": "Noņemt",
-        "removeLabel": "Noņemt ieguldījumu {{reference}} no portfeļa",
-        "evidencePartial": "Dažus apkalpošanas pierādījumus neizdevās ielādēt.",
         "sortBy": "Kārtot pēc",
         "sortOrder": "Kārtošanas secība",
         "ascending": "Augošā secībā",
         "descending": "Dilstošā secībā",
-        "pagination": "Ieguldījumu portfeļa lapas"
+        "pagination": "Ieguldījumu portfeļa lapas",
+        "accountNumber": "Konts {{account}}",
+        "rangeInvalid": "Termiņa beigu diapazonam jābeidzas tā sākuma datumā vai vēlāk."
       },
       "columns": {
         "reference": "Atsauce"
@@ -11316,7 +11311,9 @@
         "OPEN": "Atvērta",
         "NO_MATCHING_FINDING": "Nav saistītu konstatējumu",
         "EVIDENCE_ELIGIBLE": "Atbilst",
-        "EVIDENCE_INELIGIBLE": "Neatbilst"
+        "EVIDENCE_INELIGIBLE": "Neatbilst",
+        "PENDING_AUTHORIZATION": "Gaida apstiprinājumu",
+        "FUNDED": "Finansēts"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "Nomnieka darba datums nav pieejams.",

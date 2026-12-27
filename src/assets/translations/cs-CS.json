@@ -10973,9 +10973,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Schválený vzor smluvního dokumentu není k dispozici.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Server nepodporuje ověřování podpisů."
       },
+      "review": "Zkontrolovat žádost",
       "documentLinked": "Podepsaná smlouva byla propojena.",
       "submitted": "Žádost byla odeslána. Dokud ji neschválí jiný uživatel, žádné prostředky se nepřesunou.",
       "returned": "Žádost je opět konceptem a lze ji upravit.",
+      "investmentAccount": "Investiční účet",
+      "openingDate": "Datum otevření",
       "openingForbidden": "Investice nebyla otevřena a žádné prostředky se nepřesunuly. Váš uživatel potřebuje oprávnění vytvářet, schvalovat a aktivovat účty termínovaných vkladů.",
       "refused": {
         "submission": "Žádost nebyla odeslána, protože tyto požadavky nejsou splněny.",
@@ -11003,29 +11006,21 @@
       "portfolio": {
         "title": "Investiční portfolio",
         "prepare": "Připravit novou investici",
-        "discovery": "Backend neposkytuje seznam investic klienta. Toto portfolio zobrazuje ověřené investiční žádosti tohoto klienta podle referencí sledovaných v tomto prohlížeči. Nativní účty termínovaných vkladů nejsou klasifikovány jako investice.",
-        "trackLabel": "Reference investiční žádosti",
-        "trackHint": "Zadejte ID žádosti zobrazené v části Uzavírání investic.",
-        "track": "Sledovat investici",
-        "tracked": "Investice byla pro tohoto klienta ověřena a přidána do portfolia.",
-        "alreadyTracked": "Tato investice už je v portfoliu.",
-        "unclassified": "{{count}} nativních účtů termínovaných vkladů tohoto klienta není propojeno s ověřenou investiční žádostí a nejsou zde zobrazeny.",
+        "discovery": "Zobrazuje všechny investiční žádosti tohoto zákazníka. Termínované vklady otevřené mimo investiční proces jsou uvedeny mezi účty zákazníka.",
         "viewAccounts": "Zobrazit účty klienta",
         "search": "Hledat investice",
         "verifying": "Ověřování investic…",
-        "empty": "Pro tohoto klienta nejsou sledovány žádné investice. Sledujte referenci žádosti nebo připravte novou investici.",
+        "empty": "Tento zákazník zatím nemá žádné investice.",
         "noMatches": "Aktuálnímu hledání a filtrům neodpovídají žádné investice.",
-        "nativeMismatch": "Propojený nativní účet není mezi účty termínovaných vkladů tohoto klienta.",
         "open": "Otevřít",
         "openLabel": "Otevřít investici {{reference}}",
-        "remove": "Odebrat",
-        "removeLabel": "Odebrat investici {{reference}} z portfolia",
-        "evidencePartial": "Některé důkazy o správě nebylo možné načíst.",
         "sortBy": "Seřadit podle",
         "sortOrder": "Pořadí řazení",
         "ascending": "Vzestupně",
         "descending": "Sestupně",
-        "pagination": "Stránky investičního portfolia"
+        "pagination": "Stránky investičního portfolia",
+        "accountNumber": "Účet {{account}}",
+        "rangeInvalid": "Rozsah splatnosti musí končit v den svého začátku nebo později."
       },
       "columns": {
         "reference": "Reference"
@@ -11318,7 +11313,9 @@
         "OPEN": "Otevřeno",
         "NO_MATCHING_FINDING": "Bez souvisejícího zjištění",
         "EVIDENCE_ELIGIBLE": "Způsobilé",
-        "EVIDENCE_INELIGIBLE": "Nezpůsobilé"
+        "EVIDENCE_INELIGIBLE": "Nezpůsobilé",
+        "PENDING_AUTHORIZATION": "Čeká na schválení",
+        "FUNDED": "Financováno"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "Obchodní datum tenanta není k dispozici.",

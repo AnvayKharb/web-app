@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Un modèle de document contractuel approuvé n’est pas disponible.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Le serveur ne prend pas en charge la vérification de signature."
       },
+      "review": "Examiner la demande",
       "documentLinked": "Le contrat signé a été associé.",
       "submitted": "La demande a été soumise. Aucun fonds n'est transféré tant qu'un autre utilisateur ne l'a pas autorisée.",
       "returned": "La demande est de nouveau un brouillon et peut être modifiée.",
+      "investmentAccount": "Compte d'investissement",
+      "openingDate": "Date d'ouverture",
       "openingForbidden": "L'investissement n'a pas été ouvert et aucun fonds n'a été transféré. Votre utilisateur doit pouvoir créer, approuver et activer des comptes de dépôt à terme.",
       "refused": {
         "submission": "La demande n'a pas été soumise car ces conditions ne sont pas remplies.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "Portefeuille d'investissements",
         "prepare": "Préparer un nouvel investissement",
-        "discovery": "Le backend ne fournit aucune liste des investissements d'un client. Ce portefeuille affiche les demandes d'investissement vérifiées pour ce client à partir des références suivies dans ce navigateur. Les comptes natifs de dépôt à terme ne sont pas classés comme investissements.",
-        "trackLabel": "Référence de la demande d'investissement",
-        "trackHint": "Saisissez l'identifiant de demande affiché dans Contractualisation des investissements.",
-        "track": "Suivre l'investissement",
-        "tracked": "L'investissement a été vérifié pour ce client et ajouté au portefeuille.",
-        "alreadyTracked": "Cet investissement est déjà dans le portefeuille.",
-        "unclassified": "{{count}} comptes natifs de dépôt à terme de ce client ne sont liés à aucune demande d'investissement vérifiée et ne sont pas affichés ici.",
+        "discovery": "Affiche toutes les demandes d'investissement de ce client. Les dépôts à terme ouverts hors du parcours d'investissement figurent avec les comptes du client.",
         "viewAccounts": "Voir les comptes du client",
         "search": "Rechercher des investissements",
         "verifying": "Vérification des investissements…",
-        "empty": "Aucun investissement n'est suivi pour ce client. Suivez une référence de demande ou préparez un nouvel investissement.",
+        "empty": "Ce client n'a pas encore d'investissement.",
         "noMatches": "Aucun investissement ne correspond à la recherche et aux filtres actuels.",
-        "nativeMismatch": "Le compte natif lié ne figure pas parmi les comptes de dépôt à terme de ce client.",
         "open": "Ouvrir",
         "openLabel": "Ouvrir l'investissement {{reference}}",
-        "remove": "Retirer",
-        "removeLabel": "Retirer l'investissement {{reference}} du portefeuille",
-        "evidencePartial": "Certaines preuves de gestion n'ont pas pu être chargées.",
         "sortBy": "Trier par",
         "sortOrder": "Ordre de tri",
         "ascending": "Croissant",
         "descending": "Décroissant",
-        "pagination": "Pages du portefeuille d'investissements"
+        "pagination": "Pages du portefeuille d'investissements",
+        "accountNumber": "Compte {{account}}",
+        "rangeInvalid": "La période d'échéance doit se terminer à sa date de début ou après."
       },
       "columns": {
         "reference": "Référence"
@@ -11316,7 +11311,9 @@
         "OPEN": "Ouvert",
         "NO_MATCHING_FINDING": "Aucun écart associé",
         "EVIDENCE_ELIGIBLE": "Admissible",
-        "EVIDENCE_INELIGIBLE": "Inadmissible"
+        "EVIDENCE_INELIGIBLE": "Inadmissible",
+        "PENDING_AUTHORIZATION": "En attente d'autorisation",
+        "FUNDED": "Financé"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "La date d'activité du locataire n'est pas disponible.",

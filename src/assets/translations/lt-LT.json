@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Patvirtintas sutarties dokumento šablonas nepasiekiamas.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Serveris nepalaiko parašo tikrinimo."
       },
+      "review": "Peržiūrėti paraišką",
       "documentLinked": "Pasirašyta sutartis susieta.",
       "submitted": "Paraiška pateikta. Lėšos nejuda, kol jos nepatvirtina kitas naudotojas.",
       "returned": "Paraiška vėl yra juodraštis ir ją galima redaguoti.",
+      "investmentAccount": "Investicinė sąskaita",
+      "openingDate": "Atidarymo data",
       "openingForbidden": "Investicija neatidaryta ir lėšos nepajudėjo. Jūsų naudotojui reikia teisės kurti, tvirtinti ir aktyvinti terminuotojo indėlio sąskaitas.",
       "refused": {
         "submission": "Paraiška nepateikta, nes neįvykdyti šie reikalavimai.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "Investicijų portfelis",
         "prepare": "Parengti naują investiciją",
-        "discovery": "Serveris nepateikia kliento investicijų sąrašo. Šiame portfelyje rodomos patvirtintos šio kliento investicijų paraiškos pagal šioje naršyklėje stebimas nuorodas. Vietinės terminuotųjų indėlių sąskaitos nelaikomos investicijomis.",
-        "trackLabel": "Investicijų paraiškos nuoroda",
-        "trackHint": "Įveskite paraiškos ID, rodomą skiltyje „Investicijų sutarčių sudarymas“.",
-        "track": "Stebėti investiciją",
-        "tracked": "Investicija patvirtinta šiam klientui ir įtraukta į portfelį.",
-        "alreadyTracked": "Ši investicija jau yra portfelyje.",
-        "unclassified": "{{count}} šio kliento vietinių terminuotųjų indėlių sąskaitų nesusietos su patvirtinta investicijų paraiška ir čia nerodomos.",
+        "discovery": "Rodomos visos šio kliento investavimo paraiškos. Ne investavimo procese atidaryti terminuotieji indėliai rodomi tarp kliento sąskaitų.",
         "viewAccounts": "Peržiūrėti kliento sąskaitas",
         "search": "Ieškoti investicijų",
         "verifying": "Tikrinamos investicijos…",
-        "empty": "Šiam klientui nestebima jokių investicijų. Stebėkite paraiškos nuorodą arba parenkite naują investiciją.",
+        "empty": "Šis klientas dar neturi investicijų.",
         "noMatches": "Dabartinę paiešką ir filtrus atitinkančių investicijų nėra.",
-        "nativeMismatch": "Susieta vietinė sąskaita nėra tarp šio kliento terminuotųjų indėlių sąskaitų.",
         "open": "Atidaryti",
         "openLabel": "Atidaryti investiciją {{reference}}",
-        "remove": "Pašalinti",
-        "removeLabel": "Pašalinti investiciją {{reference}} iš portfelio",
-        "evidencePartial": "Kai kurių aptarnavimo įrodymų įkelti nepavyko.",
         "sortBy": "Rikiuoti pagal",
         "sortOrder": "Rikiavimo tvarka",
         "ascending": "Didėjimo tvarka",
         "descending": "Mažėjimo tvarka",
-        "pagination": "Investicijų portfelio puslapiai"
+        "pagination": "Investicijų portfelio puslapiai",
+        "accountNumber": "Sąskaita {{account}}",
+        "rangeInvalid": "Termino pabaigos intervalas turi baigtis jo pradžios dieną arba vėliau."
       },
       "columns": {
         "reference": "Nuoroda"
@@ -11316,7 +11311,9 @@
         "OPEN": "Atvira",
         "NO_MATCHING_FINDING": "Susijusių neatitikimų nėra",
         "EVIDENCE_ELIGIBLE": "Tinkama",
-        "EVIDENCE_INELIGIBLE": "Netinkama"
+        "EVIDENCE_INELIGIBLE": "Netinkama",
+        "PENDING_AUTHORIZATION": "Laukiama patvirtinimo",
+        "FUNDED": "Finansuota"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "Nuomininko darbo data nepasiekiama.",

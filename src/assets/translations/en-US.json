@@ -11104,9 +11104,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "An approved contract document template is unavailable.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "The server does not support signature verification."
       },
+      "review": "Review Application",
       "documentLinked": "The signed contract was linked.",
       "submitted": "The application was submitted. No funds move until another user authorizes it.",
       "returned": "The application is a draft again and can be edited.",
+      "investmentAccount": "Investment Account",
+      "openingDate": "Opening Date",
       "openingForbidden": "The investment was not opened and no funds moved. Your user needs permission to create, approve and activate fixed deposit accounts.",
       "refused": {
         "submission": "The application was not submitted because these requirements are not met.",
@@ -11134,29 +11137,21 @@
       "portfolio": {
         "title": "Investment Portfolio",
         "prepare": "Prepare New Investment",
-        "discovery": "The backend provides no customer investment listing. This portfolio shows investment applications verified for this customer from references tracked in this browser. Native fixed deposit accounts are not classified as investments.",
-        "trackLabel": "Investment application reference",
-        "trackHint": "Enter the application ID shown in Investment Contracting.",
-        "track": "Track Investment",
-        "tracked": "The investment was verified for this customer and added to the portfolio.",
-        "alreadyTracked": "This investment is already in the portfolio.",
-        "unclassified": "{{count}} native fixed deposit accounts for this customer are not linked to a verified investment application and are not shown here.",
+        "discovery": "Shows every investment application of this customer. Fixed deposits opened outside the investment workflow are listed with the customer's accounts.",
         "viewAccounts": "View Customer Accounts",
         "search": "Search investments",
         "verifying": "Verifying investments…",
-        "empty": "No investments are tracked for this customer. Track an application reference or prepare a new investment.",
+        "empty": "This customer has no investments yet.",
         "noMatches": "No investments match the current search and filters.",
-        "nativeMismatch": "The linked native account is not among this customer's fixed deposit accounts.",
         "open": "Open",
         "openLabel": "Open investment {{reference}}",
-        "remove": "Remove",
-        "removeLabel": "Remove investment {{reference}} from the portfolio",
-        "evidencePartial": "Some servicing evidence could not be loaded.",
         "sortBy": "Sort by",
         "sortOrder": "Sort order",
         "ascending": "Ascending",
         "descending": "Descending",
-        "pagination": "Investment portfolio pages"
+        "pagination": "Investment portfolio pages",
+        "accountNumber": "Account {{account}}",
+        "rangeInvalid": "The maturity range must end on or after its start."
       },
       "columns": {
         "reference": "Reference"
@@ -11449,7 +11444,9 @@
         "OPEN": "Open",
         "NO_MATCHING_FINDING": "No matching finding",
         "EVIDENCE_ELIGIBLE": "Eligible",
-        "EVIDENCE_INELIGIBLE": "Ineligible"
+        "EVIDENCE_INELIGIBLE": "Ineligible",
+        "PENDING_AUTHORIZATION": "Pending Authorization",
+        "FUNDED": "Funded"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "The tenant business date is unavailable.",

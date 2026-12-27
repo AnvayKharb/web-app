@@ -10959,9 +10959,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Təsdiqlənmiş müqavilə sənədi şablonu mövcud deyil.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Server imza yoxlamasını dəstəkləmir."
       },
+      "review": "Müraciətə bax",
       "documentLinked": "İmzalanmış müqavilə bağlandı.",
       "submitted": "Müraciət göndərildi. Başqa istifadəçi təsdiqləyənə qədər vəsait hərəkət etmir.",
       "returned": "Müraciət yenidən qaralamadır və redaktə edilə bilər.",
+      "investmentAccount": "İnvestisiya hesabı",
+      "openingDate": "Açılış tarixi",
       "openingForbidden": "İnvestisiya açılmadı və vəsait hərəkət etmədi. İstifadəçinizin müddətli depozit hesablarını yaratmaq, təsdiqləmək və aktivləşdirmək icazəsi olmalıdır.",
       "refused": {
         "submission": "Bu tələblər yerinə yetirilmədiyi üçün müraciət göndərilmədi.",
@@ -10989,29 +10992,21 @@
       "portfolio": {
         "title": "İnvestisiya portfeli",
         "prepare": "Yeni investisiya hazırla",
-        "discovery": "Server müştərinin investisiyalarının siyahısını təqdim etmir. Bu portfel bu brauzerdə izlənən istinadlara əsasən bu müştərinin təsdiqlənmiş investisiya müraciətlərini göstərir. Daxili müddətli depozit hesabları investisiya kimi təsnif edilmir.",
-        "trackLabel": "İnvestisiya müraciətinin istinadı",
-        "trackHint": "İnvestisiya müqavilələri bölməsində göstərilən müraciət ID-sini daxil edin.",
-        "track": "İnvestisiyanı izlə",
-        "tracked": "İnvestisiya bu müştəri üçün təsdiqləndi və portfelə əlavə edildi.",
-        "alreadyTracked": "Bu investisiya artıq portfeldədir.",
-        "unclassified": "Bu müştərinin {{count}} daxili müddətli depozit hesabı təsdiqlənmiş investisiya müraciəti ilə əlaqələndirilməyib və burada göstərilmir.",
+        "discovery": "Bu müştərinin bütün investisiya müraciətlərini göstərir. İnvestisiya prosesindən kənar açılmış müddətli depozitlər müştərinin hesabları ilə birlikdə göstərilir.",
         "viewAccounts": "Müştəri hesablarına bax",
         "search": "İnvestisiyaları axtar",
         "verifying": "İnvestisiyalar təsdiqlənir…",
-        "empty": "Bu müştəri üçün izlənən investisiya yoxdur. Müraciət istinadını izləyin və ya yeni investisiya hazırlayın.",
+        "empty": "Bu müştərinin hələ investisiyası yoxdur.",
         "noMatches": "Cari axtarışa və filtrlərə uyğun investisiya yoxdur.",
-        "nativeMismatch": "Əlaqələndirilmiş daxili hesab bu müştərinin müddətli depozit hesabları arasında deyil.",
         "open": "Aç",
         "openLabel": "{{reference}} investisiyasını aç",
-        "remove": "Sil",
-        "removeLabel": "{{reference}} investisiyasını portfeldən sil",
-        "evidencePartial": "Bəzi xidmət sübutlarını yükləmək mümkün olmadı.",
         "sortBy": "Sıralama meyarı",
         "sortOrder": "Sıralama qaydası",
         "ascending": "Artan",
         "descending": "Azalan",
-        "pagination": "İnvestisiya portfeli səhifələri"
+        "pagination": "İnvestisiya portfeli səhifələri",
+        "accountNumber": "Hesab {{account}}",
+        "rangeInvalid": "Ödəmə müddəti aralığı başlanğıc tarixində və ya ondan sonra bitməlidir."
       },
       "columns": {
         "reference": "İstinad"
@@ -11304,7 +11299,9 @@
         "OPEN": "Açıq",
         "NO_MATCHING_FINDING": "Uyğun tapıntı yoxdur",
         "EVIDENCE_ELIGIBLE": "Uyğundur",
-        "EVIDENCE_INELIGIBLE": "Uyğun deyil"
+        "EVIDENCE_INELIGIBLE": "Uyğun deyil",
+        "PENDING_AUTHORIZATION": "Təsdiq gözləyir",
+        "FUNDED": "Maliyyələşdirilib"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "Tenantın iş tarixi mövcud deyil.",

@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Un modello di documento contrattuale approvato non è disponibile.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "Il server non supporta la verifica della firma."
       },
+      "review": "Esamina richiesta",
       "documentLinked": "Il contratto firmato è stato collegato.",
       "submitted": "La richiesta è stata inviata. Nessun fondo viene mosso finché un altro utente non la autorizza.",
       "returned": "La richiesta è di nuovo una bozza e può essere modificata.",
+      "investmentAccount": "Conto di investimento",
+      "openingDate": "Data di apertura",
       "openingForbidden": "L'investimento non è stato aperto e nessun fondo è stato mosso. Il tuo utente deve poter creare, approvare e attivare conti di deposito a termine.",
       "refused": {
         "submission": "La richiesta non è stata inviata perché questi requisiti non sono soddisfatti.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "Portafoglio investimenti",
         "prepare": "Prepara nuovo investimento",
-        "discovery": "Il backend non fornisce un elenco degli investimenti del cliente. Questo portafoglio mostra le richieste di investimento verificate per questo cliente a partire dai riferimenti monitorati in questo browser. I conti nativi di deposito vincolato non sono classificati come investimenti.",
-        "trackLabel": "Riferimento della richiesta di investimento",
-        "trackHint": "Inserisci l'ID della richiesta mostrato in Contrattualizzazione investimenti.",
-        "track": "Monitora investimento",
-        "tracked": "L'investimento è stato verificato per questo cliente e aggiunto al portafoglio.",
-        "alreadyTracked": "Questo investimento è già nel portafoglio.",
-        "unclassified": "{{count}} conti nativi di deposito vincolato di questo cliente non sono collegati a una richiesta di investimento verificata e non sono mostrati qui.",
+        "discovery": "Mostra tutte le richieste di investimento di questo cliente. I depositi a termine aperti fuori dal flusso di investimento sono elencati con i conti del cliente.",
         "viewAccounts": "Visualizza i conti del cliente",
         "search": "Cerca investimenti",
         "verifying": "Verifica degli investimenti…",
-        "empty": "Nessun investimento monitorato per questo cliente. Monitora un riferimento di richiesta o prepara un nuovo investimento.",
+        "empty": "Questo cliente non ha ancora investimenti.",
         "noMatches": "Nessun investimento corrisponde alla ricerca e ai filtri attuali.",
-        "nativeMismatch": "Il conto nativo collegato non è tra i conti di deposito vincolato di questo cliente.",
         "open": "Apri",
         "openLabel": "Apri l'investimento {{reference}}",
-        "remove": "Rimuovi",
-        "removeLabel": "Rimuovi l'investimento {{reference}} dal portafoglio",
-        "evidencePartial": "Non è stato possibile caricare alcune prove di gestione.",
         "sortBy": "Ordina per",
         "sortOrder": "Ordine",
         "ascending": "Crescente",
         "descending": "Decrescente",
-        "pagination": "Pagine del portafoglio investimenti"
+        "pagination": "Pagine del portafoglio investimenti",
+        "accountNumber": "Conto {{account}}",
+        "rangeInvalid": "L'intervallo di scadenza deve terminare alla data di inizio o dopo."
       },
       "columns": {
         "reference": "Riferimento"
@@ -11316,7 +11311,9 @@
         "OPEN": "Aperta",
         "NO_MATCHING_FINDING": "Nessun rilievo associato",
         "EVIDENCE_ELIGIBLE": "Idoneo",
-        "EVIDENCE_INELIGIBLE": "Non idoneo"
+        "EVIDENCE_INELIGIBLE": "Non idoneo",
+        "PENDING_AUTHORIZATION": "In attesa di autorizzazione",
+        "FUNDED": "Finanziato"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "La data operativa del tenant non è disponibile.",

@@ -11106,9 +11106,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "No hay disponible una plantilla de documento de contrato aprobado.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "El servidor no admite la verificación de firmas."
       },
+      "review": "Revisar solicitud",
       "documentLinked": "El contrato firmado fue vinculado.",
       "submitted": "La solicitud fue enviada. No se mueven fondos hasta que otro usuario la autorice.",
       "returned": "La solicitud es de nuevo un borrador y se puede editar.",
+      "investmentAccount": "Cuenta de inversión",
+      "openingDate": "Fecha de apertura",
       "openingForbidden": "La inversión no se abrió y no se movieron fondos. Su usuario necesita permiso para crear, aprobar y activar cuentas de depósito a plazo fijo.",
       "refused": {
         "submission": "La solicitud no se envió porque no se cumplen estos requisitos.",
@@ -11136,29 +11139,21 @@
       "portfolio": {
         "title": "Portafolio de inversiones",
         "prepare": "Preparar nueva inversión",
-        "discovery": "El backend no ofrece un listado de inversiones por cliente. Este portafolio muestra las solicitudes de inversión verificadas para este cliente a partir de las referencias registradas en este navegador. Las cuentas nativas de depósito a plazo fijo no se clasifican como inversiones.",
-        "trackLabel": "Referencia de la solicitud de inversión",
-        "trackHint": "Ingrese el ID de la solicitud que se muestra en Contratación de inversiones.",
-        "track": "Agregar inversión",
-        "tracked": "La inversión se verificó para este cliente y se agregó al portafolio.",
-        "alreadyTracked": "Esta inversión ya está en el portafolio.",
-        "unclassified": "{{count}} cuentas nativas de depósito a plazo fijo de este cliente no están vinculadas a una solicitud de inversión verificada y no se muestran aquí.",
+        "discovery": "Muestra todas las solicitudes de inversión de este cliente. Los depósitos a plazo fijo abiertos fuera del flujo de inversión aparecen con las cuentas del cliente.",
         "viewAccounts": "Ver cuentas del cliente",
         "search": "Buscar inversiones",
         "verifying": "Verificando inversiones…",
-        "empty": "No hay inversiones registradas para este cliente. Agregue una referencia de solicitud o prepare una nueva inversión.",
+        "empty": "Este cliente aún no tiene inversiones.",
         "noMatches": "Ninguna inversión coincide con la búsqueda y los filtros actuales.",
-        "nativeMismatch": "La cuenta nativa vinculada no está entre las cuentas de depósito a plazo fijo de este cliente.",
         "open": "Abrir",
         "openLabel": "Abrir la inversión {{reference}}",
-        "remove": "Quitar",
-        "removeLabel": "Quitar la inversión {{reference}} del portafolio",
-        "evidencePartial": "No se pudo cargar parte de la evidencia de servicio.",
         "sortBy": "Ordenar por",
         "sortOrder": "Orden",
         "ascending": "Ascendente",
         "descending": "Descendente",
-        "pagination": "Páginas del portafolio de inversiones"
+        "pagination": "Páginas del portafolio de inversiones",
+        "accountNumber": "Cuenta {{account}}",
+        "rangeInvalid": "El rango de vencimiento debe terminar en su inicio o después."
       },
       "columns": {
         "reference": "Referencia"
@@ -11451,7 +11446,9 @@
         "OPEN": "Abierta",
         "NO_MATCHING_FINDING": "Sin hallazgo asociado",
         "EVIDENCE_ELIGIBLE": "Elegible",
-        "EVIDENCE_INELIGIBLE": "No elegible"
+        "EVIDENCE_INELIGIBLE": "No elegible",
+        "PENDING_AUTHORIZATION": "Pendiente de autorización",
+        "FUNDED": "Fondeada"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "La fecha operativa del tenant no está disponible.",

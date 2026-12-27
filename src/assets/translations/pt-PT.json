@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "Um modelo de documento de contrato aprovado não está disponível.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "O servidor não oferece suporte à verificação de assinatura."
       },
+      "review": "Rever pedido",
       "documentLinked": "O contrato assinado foi associado.",
       "submitted": "O pedido foi submetido. Nenhum valor é movimentado até outro utilizador o autorizar.",
       "returned": "O pedido voltou a ser um rascunho e pode ser editado.",
+      "investmentAccount": "Conta de investimento",
+      "openingDate": "Data de abertura",
       "openingForbidden": "O investimento não foi aberto e nenhum valor foi movimentado. O seu utilizador precisa de permissão para criar, aprovar e ativar contas de depósito a prazo.",
       "refused": {
         "submission": "O pedido não foi submetido porque estes requisitos não estão cumpridos.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "Carteira de investimentos",
         "prepare": "Preparar novo investimento",
-        "discovery": "O backend não disponibiliza uma listagem de investimentos do cliente. Esta carteira mostra os pedidos de investimento verificados para este cliente a partir das referências acompanhadas neste navegador. As contas nativas de depósito a prazo não são classificadas como investimentos.",
-        "trackLabel": "Referência do pedido de investimento",
-        "trackHint": "Introduza o ID do pedido apresentado em Contratação de investimentos.",
-        "track": "Acompanhar investimento",
-        "tracked": "O investimento foi verificado para este cliente e adicionado à carteira.",
-        "alreadyTracked": "Este investimento já está na carteira.",
-        "unclassified": "{{count}} contas nativas de depósito a prazo deste cliente não estão ligadas a um pedido de investimento verificado e não são apresentadas aqui.",
+        "discovery": "Mostra todos os pedidos de investimento deste cliente. Os depósitos a prazo abertos fora do fluxo de investimento são apresentados com as contas do cliente.",
         "viewAccounts": "Ver contas do cliente",
         "search": "Pesquisar investimentos",
         "verifying": "A verificar investimentos…",
-        "empty": "Não há investimentos acompanhados para este cliente. Acompanhe uma referência de pedido ou prepare um novo investimento.",
+        "empty": "Este cliente ainda não tem investimentos.",
         "noMatches": "Nenhum investimento corresponde à pesquisa e aos filtros atuais.",
-        "nativeMismatch": "A conta nativa ligada não está entre as contas de depósito a prazo deste cliente.",
         "open": "Abrir",
         "openLabel": "Abrir o investimento {{reference}}",
-        "remove": "Remover",
-        "removeLabel": "Remover o investimento {{reference}} da carteira",
-        "evidencePartial": "Não foi possível carregar algumas evidências de gestão.",
         "sortBy": "Ordenar por",
         "sortOrder": "Ordem",
         "ascending": "Crescente",
         "descending": "Decrescente",
-        "pagination": "Páginas da carteira de investimentos"
+        "pagination": "Páginas da carteira de investimentos",
+        "accountNumber": "Conta {{account}}",
+        "rangeInvalid": "O intervalo de vencimento deve terminar na data de início ou depois."
       },
       "columns": {
         "reference": "Referência"
@@ -11316,7 +11311,9 @@
         "OPEN": "Aberta",
         "NO_MATCHING_FINDING": "Sem divergência associada",
         "EVIDENCE_ELIGIBLE": "Elegível",
-        "EVIDENCE_INELIGIBLE": "Inelegível"
+        "EVIDENCE_INELIGIBLE": "Inelegível",
+        "PENDING_AUTHORIZATION": "Autorização pendente",
+        "FUNDED": "Financiado"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "A data operacional do tenant não está disponível.",

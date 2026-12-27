@@ -10971,9 +10971,12 @@
         "CONTRACT_TEMPLATE_UNAVAILABLE": "승인된 계약 문서 템플릿을 사용할 수 없습니다.",
         "SIGNATURE_VERIFICATION_UNAVAILABLE": "서버가 서명 확인을 지원하지 않습니다."
       },
+      "review": "신청서 검토",
       "documentLinked": "서명된 계약서가 연결되었습니다.",
       "submitted": "신청서가 제출되었습니다. 다른 사용자가 승인할 때까지 자금은 이동하지 않습니다.",
       "returned": "신청서가 다시 초안 상태가 되어 수정할 수 있습니다.",
+      "investmentAccount": "투자 계정",
+      "openingDate": "개설일",
       "openingForbidden": "투자가 개설되지 않았으며 자금도 이동하지 않았습니다. 사용자에게 정기예금 계정을 생성, 승인 및 활성화할 권한이 필요합니다.",
       "refused": {
         "submission": "다음 요건이 충족되지 않아 신청서가 제출되지 않았습니다.",
@@ -11001,29 +11004,21 @@
       "portfolio": {
         "title": "투자 포트폴리오",
         "prepare": "새 투자 준비",
-        "discovery": "백엔드는 고객 투자 목록을 제공하지 않습니다. 이 포트폴리오는 이 브라우저에서 추적 중인 참조를 기반으로 이 고객의 검증된 투자 신청을 보여 줍니다. 기본 정기예금 계좌는 투자로 분류되지 않습니다.",
-        "trackLabel": "투자 신청 참조",
-        "trackHint": "투자 계약에 표시된 신청 ID를 입력하세요.",
-        "track": "투자 추적",
-        "tracked": "이 고객의 투자가 확인되어 포트폴리오에 추가되었습니다.",
-        "alreadyTracked": "이 투자는 이미 포트폴리오에 있습니다.",
-        "unclassified": "이 고객의 기본 정기예금 계좌 {{count}}개는 검증된 투자 신청과 연결되어 있지 않아 여기에 표시되지 않습니다.",
+        "discovery": "이 고객의 모든 투자 신청서를 표시합니다. 투자 절차 외에서 개설된 정기예금은 고객 계정 목록에 표시됩니다.",
         "viewAccounts": "고객 계좌 보기",
         "search": "투자 검색",
         "verifying": "투자 확인 중…",
-        "empty": "이 고객에 대해 추적 중인 투자가 없습니다. 신청 참조를 추적하거나 새 투자를 준비하세요.",
+        "empty": "이 고객은 아직 투자가 없습니다.",
         "noMatches": "현재 검색 및 필터와 일치하는 투자가 없습니다.",
-        "nativeMismatch": "연결된 기본 계좌가 이 고객의 정기예금 계좌에 없습니다.",
         "open": "열기",
         "openLabel": "투자 {{reference}} 열기",
-        "remove": "제거",
-        "removeLabel": "포트폴리오에서 투자 {{reference}} 제거",
-        "evidencePartial": "일부 관리 증빙을 불러올 수 없습니다.",
         "sortBy": "정렬 기준",
         "sortOrder": "정렬 순서",
         "ascending": "오름차순",
         "descending": "내림차순",
-        "pagination": "투자 포트폴리오 페이지"
+        "pagination": "투자 포트폴리오 페이지",
+        "accountNumber": "계정 {{account}}",
+        "rangeInvalid": "만기 범위의 종료일은 시작일과 같거나 이후여야 합니다."
       },
       "columns": {
         "reference": "참조"
@@ -11316,7 +11311,9 @@
         "OPEN": "미해결",
         "NO_MATCHING_FINDING": "일치하는 발견 사항 없음",
         "EVIDENCE_ELIGIBLE": "적격",
-        "EVIDENCE_INELIGIBLE": "부적격"
+        "EVIDENCE_INELIGIBLE": "부적격",
+        "PENDING_AUTHORIZATION": "승인 대기",
+        "FUNDED": "자금 입금 완료"
       },
       "blockers": {
         "BUSINESS_DATE_UNAVAILABLE": "테넌트 영업일을 사용할 수 없습니다.",
